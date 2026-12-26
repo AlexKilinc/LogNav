@@ -105,6 +105,23 @@ Règles que les outils tiennent d'eux-mêmes :
 Puis reporter le cycle : `__AIRAC_CYCLE`, `__AIRAC_DATE`, le commentaire
 au-dessus de `const AERO=`, et `sw.js`.
 
+# Fréquences en route — `FR_ENROUTE` (depuis v.730)
+
+La recherche de fréquences (FIR, ACC, SIV, CTA, TMA, CTR, RMZ, TMZ) lit
+`FR_ENROUTE`, une entrée par fréquence avec ses limites et son horaire.
+
+```
+python3 -I outils/sia/maj_enroute.py XML_SIA_<cycle>.xml index.html            # relevé
+python3 -I outils/sia/maj_enroute.py XML_SIA_<cycle>.xml index.html --ecrire   # application
+```
+
+Chaque groupe (espace, service, indicatif) est comparé aux services que
+le SIA rattache à cet espace. Une fréquence disparue avec une voisine à
+10 kHz au plus est recanalisée sur place (limites gardées), une
+fréquence disparue sans voisine est retirée, une fréquence apparue est
+ajoutée. Un groupe que le SIA ne rattache à aucun espace est conservé et
+signalé. Relancer sans `--ecrire` : il doit rester 0 écart.
+
 ## Conventions du SIA
 
 Relevées sur le cycle 2026-10-01, à revérifier si la couverture chute :
