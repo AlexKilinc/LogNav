@@ -59,8 +59,51 @@ pile de la carte. Le fichier est **fabriqué**, jamais écrit à la main.
 Il ne touche qu'au **texte**. Le tracé des espaces, leurs limites et
 leur classe vivent dans `window.__ASP` (index.html) ; la base des
 aérodromes et des fréquences vit dans `AERO`. Ces deux-là se mettent à
-jour séparément. La même archive du SIA contient de quoi les fabriquer
-aussi — ce n'est pas encore outillé.
+jour séparément : les fréquences des espaces par `maj_frequences.py`, la
+base des aérodromes par les outils ci-dessous. Le tracé des espaces
+n'est pas outillé.
+
+# Mise à jour de la base des aérodromes (depuis v.729)
+
+Deux tables portent les aérodromes et **doivent rester d'accord** :
+`AERO` (carte et log, 507 terrains) et `FR_AERO_MAP` (fiche AIRAC et
+Recherche, 434 terrains). Les outils lisent `XML_SIA_<cycle>.xml` (jamais
+le fichier AIXM) avec la bibliothèque standard seule (`sia_xml.py`).
+
+```
+python3 -I outils/sia/compare_aero.py    XML_SIA_<cycle>.xml index.html
+python3 -I outils/sia/injection_aero.py  XML_SIA_<cycle>.xml index.html /tmp/copie.html
+python3 -I outils/sia/maj_aero.py        XML_SIA_<cycle>.xml index.html index.html
+python3 -I outils/sia/compare_aero.py    XML_SIA_<cycle>.xml index.html
+```
+
+1. **Comparer** : chaque champ affiché (nom, statut, altitude, situation,
+   indicatif radio, jeu de pistes, longueur, revêtement, piste
+   principale, nombre de pistes, fréquences et horaires) est confronté au
+   SIA. Une piste à sens unique (« 32 ») est une piste : aucun filtre sur
+   `\d{2}/\d{2}`.
+2. **Éprouver le comparateur** : trois fausses erreurs (altitude, piste
+   renumérotée, fréquence) dans une copie, il doit les trouver toutes.
+3. **Appliquer** : seuls les enregistrements en écart sont réécrits,
+   chacun par remplacement de son texte exact, vérifié unique.
+4. **Recomparer** : il ne doit rester que la dérogation LFOX.
+
+Règles que les outils tiennent d'eux-mêmes :
+
+- **LFOX A/A 119.055** : le SIA publie 119.050, c'est une erreur AIRAC.
+  Dérogation déclarée, hors compte, jamais « corrigée ».
+- **Tours de piste** (`tdp`, saisis à la main) : jamais réécrits ;
+  `maj_aero.py` s'arrête s'il en toucherait un.
+- **Coordonnées, QFU des pistes existantes, résistances, gestionnaires,
+  adresses** : hors comparaison.
+- Une tour rattachée par le SIA à une **CTR** plutôt qu'à l'aérodrome
+  (« TWR MERIGNAC Tour », « TWR BLAGNAC Tour ») est ramenée au terrain
+  qui porte le même indicatif de lieu.
+- PAR, SRE, UDF et D-ATIS ne sont pas portés par l'application.
+- Terrains absents du SIA (LF02, LFXQ) : conservés, signalés.
+
+Puis reporter le cycle : `__AIRAC_CYCLE`, `__AIRAC_DATE`, le commentaire
+au-dessus de `const AERO=`, et `sw.js`.
 
 ## Conventions du SIA
 
