@@ -4099,7 +4099,7 @@ window.__TRACE_MARKUP="\n\n<header>\n  <div class=\"hdr-row1\">\n    <span class
    accessible depuis le bouton ⓘ du bandeau du log, avant toute ouverture de la carte */
 (function(){
   var host=document.createElement('div');
-  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.730</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
+  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.731</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
   (document.body||document.documentElement).appendChild(host.firstElementChild);
   /* le nom du fichier de la 1/1 000 000 dit son edition : on le lit la ou il
      est vraiment (cartes.json), jamais en dur, sinon il mentirait un jour */
@@ -15319,8 +15319,16 @@ window.__CARTE_ADR=function(j,cle){
          sinon ce recentrage combattrait le défilement à chaque passage */
       if(!etaitBureau){
         etaitBureau=true;
+        /* v.731 : PAS PENDANT LA ROTATION. Ce defilement partait 80 ms
+           apres le passage en paysage, en pleine animation de l'iPhone.
+           En application installee, WebKit garde alors pour la barre du
+           bas — fixee — une position perimee : elle est dessinee en bas,
+           mais les touchers tombent a cote, et le menu ne repond plus. Le
+           meme defilement faisait passer du contenu sous le haut de
+           l'ecran pendant l'animation : c'est le flou de WebKit. On
+           attend que la rotation soit finie (apresRotation). */
         if(cur>0&&ps[cur]&&ps[cur].el){ var tgt=ps[cur].el;
-          try{ setTimeout(function(){ tgt.scrollIntoView({block:'start',behavior:'auto'}); },80); }catch(e){} }
+          apresRotation(function(){ try{ tgt.scrollIntoView({block:'start',behavior:'auto'}); }catch(e){} }); }
       }
       /* le badge REC reprend sa place centrée du haut : la présentation
          ordinateur n'a ni bandeau de cartes ni indicateur de pages */
@@ -15731,6 +15739,31 @@ window.__CARTE_ADR=function(j,cle){
   try{ new MutationObserver(function(){ apply(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setInterval(apply,900);
   if(mq.addEventListener) mq.addEventListener('change',apply);
+  /* ===== v.731 : APRES UNE ROTATION, ON RECALE LA BARRE DU BAS =========
+     iOS envoie plusieurs « resize » pendant l'animation de rotation (un
+     tiers de seconde environ). On attend le calme — 450 ms sans nouvel
+     evenement — puis :
+       · on joue ce qui devait attendre (le defilement vers l'ecran courant) ;
+       · on retire la barre et on la repose : WebKit refait sa couche, et
+         la zone ou elle recoit le doigt redevient celle ou on la voit ;
+       · on redonne a la fenetre sa propre position de defilement, ce qui
+         resynchronise les elements fixes avec la page. */
+  var rotT=null, rotAFaire=[];
+  function apresRotation(fn){
+    if(fn) rotAFaire.push(fn);
+    if(rotT) clearTimeout(rotT);
+    rotT=setTimeout(function(){
+      rotT=null;
+      var l=rotAFaire; rotAFaire=[];
+      for(var i=0;i<l.length;i++){ try{ l[i](); }catch(e){} }
+      try{ if(dots&&dots.style.display!=='none'){
+        dots.style.display='none'; void dots.offsetHeight; dots.style.display='flex'; } }catch(e){}
+      try{ var x=window.scrollX||0, y=window.scrollY||0;
+        window.scrollTo(x, y+1); window.scrollTo(x, y); }catch(e){}
+    },450);
+  }
+  window.addEventListener('resize',function(){ apresRotation(); });
+  window.addEventListener('orientationchange',function(){ apresRotation(); });
   var noAnimT=null;
   function applyNoAnim(){
     document.documentElement.classList.add('mp-noanim');
@@ -15754,6 +15787,64 @@ window.__CARTE_ADR=function(j,cle){
       if(k==='map'){ [200,700].forEach(function(d){ setTimeout(function(){ try{ window.__traceMap&&window.__traceMap.invalidateSize(); }catch(e){} },d); }); } }
   }catch(e){} };
   apply();
+})();
+/* ===== v.731 : LE LOGO NE PART PLUS SEUL SUR SA LIGNE =====================
+   Sur telephone debout, la premiere ligne du bandeau porte le logo a gauche
+   et le groupe de pastilles (NOTAM/SupAIP, METEO, VAC, loupe, AIRAC) a
+   droite. Les paliers de taille du CSS avaient ete regles au pixel, largeur
+   par largeur : au passage du cycle 11/26 a 13/26, « 13 » etant plus large
+   que « 11 », il a manque 1 px a 390, 402 et 428 px — et le groupe passait a
+   la ligne, laissant le logo seul en haut. Le prochain cycle aurait rejoue
+   la meme partie, et le rendu des polices sur l'iPhone n'est jamais celui
+   d'un poste de mesure.
+   On ne devine donc plus : on MESURE, sur l'appareil. Si le groupe ne tient
+   pas a cote du logo, il est reduit d'un seul tenant (zoom) de juste ce qui
+   manque — 0,99 le plus souvent, imperceptible. En dessous de 0,88 les
+   pastilles deviendraient trop petites pour le doigt : on laisse alors le
+   groupe passer a la ligne, comme avant (iPhone SE de 2016, 320 px).
+   Recalcule a la rotation, au redimensionnement, au chargement des polices,
+   et quand React refait le bandeau. */
+(function(){
+  var mq=window.matchMedia('(max-width:820px)'), raf=0, ro=null, vu=null, K_MIN=0.88;
+  function ajuste(){
+    raf=0;
+    var tb=document.querySelector('.mtoolbar'); if(!tb) return;
+    var g=tb.querySelector('.tb-bdg'), lo=tb.querySelector('.tb-logo');
+    if(!g||!lo) return;
+    if(!mq.matches){ if(g.style.zoom) g.style.zoom=''; return; }
+    g.style.zoom='';
+    var cs=getComputedStyle(tb);
+    var dispo=tb.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)
+      -lo.getBoundingClientRect().width-(parseFloat(getComputedStyle(lo).marginRight)||0)
+      -(parseFloat(cs.columnGap)||0)-2;
+    var nat=g.getBoundingClientRect().width;
+    if(!(nat>0)||!(dispo>0)||nat<=dispo) return;
+    var k=Math.floor(dispo/nat*1000)/1000;
+    if(k>=K_MIN) g.style.zoom=String(k);
+  }
+  function plus_tard(){ if(!raf) raf=requestAnimationFrame(ajuste); }
+  function surveille(){
+    var tb=document.querySelector('.mtoolbar');
+    if(tb!==vu){
+      vu=tb;
+      try{ if(ro) ro.disconnect(); if(tb&&window.ResizeObserver){ ro=new ResizeObserver(plus_tard); ro.observe(tb); } }catch(e){}
+      plus_tard();
+    }
+  }
+  /* le libelle AIRAC peut changer sans que le bandeau change de taille */
+  var dernierTexte='';
+  setInterval(function(){
+    surveille();
+    var g=vu&&vu.querySelector('.tb-bdg'), t=g?g.textContent:'';
+    if(t!==dernierTexte){ dernierTexte=t; plus_tard(); }
+  },1000);
+  window.addEventListener('resize',plus_tard);
+  window.addEventListener('orientationchange',function(){ plus_tard(); setTimeout(plus_tard,250); setTimeout(plus_tard,800); });
+  try{ if(mq.addEventListener) mq.addEventListener('change',plus_tard); }catch(e){}
+  try{ if(document.fonts){ document.fonts.ready.then(plus_tard);
+    if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',plus_tard); } }catch(e){}
+  window.__BANDEAU_AJUSTE=ajuste;
+  surveille();
 })();
 (function(){
   var vv=window.visualViewport; if(!vv) return;
