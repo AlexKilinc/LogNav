@@ -4093,13 +4093,49 @@ window.__ATIS_NORMALISE_FICHES=function(M){
       return "ATIS "+out.join(" / "); }).join(" ; "); });
 };
 </script>
+<!-- LOXO_NOTAM:debut -->
+<script>
+/* Lecteur de geometrie des NOTAM — compile depuis le projet Loxodrome
+   (https://github.com/0intro/loxodrome, src/lib/notam), commit 55a6b5994c4557bdd1883cf1cef8ec86e35099ee.
+   Genere par outils/loxodrome/construire_notam.py ; ne pas modifier a la main.
+
+   MIT License
+
+   Copyright (c) 2026 David du Colombier
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE. */
+var LoxoNotam=(()=>{var k=Object.defineProperty,ht=Object.defineProperties,Tt=Object.getOwnPropertyDescriptor,Nt=Object.getOwnPropertyDescriptors,yt=Object.getOwnPropertyNames,Y=Object.getOwnPropertySymbols;var X=Object.prototype.hasOwnProperty,Ct=Object.prototype.propertyIsEnumerable;var Q=(t,n,e)=>n in t?k(t,n,{enumerable:!0,configurable:!0,writable:!0,value:e}):t[n]=e,U=(t,n)=>{for(var e in n||(n={}))X.call(n,e)&&Q(t,e,n[e]);if(Y)for(var e of Y(n))Ct.call(n,e)&&Q(t,e,n[e]);return t},G=(t,n)=>ht(t,Nt(n));var Mt=(t,n)=>{for(var e in n)k(t,e,{get:n[e],enumerable:!0})},xt=(t,n,e,i)=>{if(n&&typeof n=="object"||typeof n=="function")for(let r of yt(n))!X.call(t,r)&&r!==e&&k(t,r,{get:()=>n[r],enumerable:!(i=Tt(n,r))||i.enumerable});return t};var Ot=t=>xt(k({},"__esModule",{value:!0}),t);var Dn={};Mt(Dn,{notamShapes:()=>it,parseNotams:()=>St});function T(t){let n=t.toUpperCase();return n==="METRES"||n==="METRE"?"M":n}function _(t,n,e,i=!1){var B;let r=t.substring(e,e+50),o=r.match(/^\s+RADIUS\s*:?\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\b/i);if(o)return{radius:parseFloat(o[1].replace(",",".")),radiusUnit:o[2].toUpperCase()};let s=r.match(/^\s+(?:WITH(?:IN)?\s+(?:A\s+)?|CIRCLE\s+OF\s+(?:A\s+)?)?(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+RADIUS\b/i);if(s)return{radius:parseFloat(s[1].replace(",",".")),radiusUnit:s[2].toUpperCase()};let a=r.match(/^\s+[-*]?\s*(?:DANS\s+(?:UN\s+)?)?RAYON\s*(?::|DE\s+)\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i);if(a)return{radius:parseFloat(a[1].replace(",",".")),radiusUnit:T(a[2])};let c=r.match(/^\s+(?:AVEC\s+(?:UN\s+)?)?RAYON\s+D['][A-Z]+\s+DE\s+(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i);if(c)return{radius:parseFloat(c[1].replace(",",".")),radiusUnit:T(c[2])};let u=r.match(/^[\s,]+(?:DANS\s+)?RAYON\s+(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i);if(u)return{radius:parseFloat(u[1].replace(",",".")),radiusUnit:T(u[2])};let l=t.substring(Math.max(0,n-50),n),f=[...l.matchAll(/\d{4,7}(?:[.,]\d+)?\s*[NS]\s*,?\s*\d{5,8}(?:[.,]\d+)?\s*[EW]/gi)].pop();f&&(l=l.slice(f.index+f[0].length));let b=l.match(/(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+RADIUS\b/i);if(b)return{radius:parseFloat(b[1].replace(",",".")),radiusUnit:b[2].toUpperCase()};let p=l.match(/\bRADIUS\s+(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\b/i);if(p)return{radius:parseFloat(p[1].replace(",",".")),radiusUnit:p[2].toUpperCase()};let m=l.match(/(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+DE\s+RAYON\b/i);if(m)return{radius:parseFloat(m[1].replace(",",".")),radiusUnit:m[2].toUpperCase()};let E=l.match(/\bRAYON\s*(?::|DE\s+)\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\b/i);if(E)return{radius:parseFloat(E[1].replace(",",".")),radiusUnit:E[2].toUpperCase()};let g=l.match(/\bRAYON\s+(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i);if(g)return{radius:parseFloat(g[1].replace(",",".")),radiusUnit:T(g[2])};let M=l.match(/\b(?:CERCLE\s+DE|CIRCLE\s+OF)\s+(?:A\s+)?(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+CENT(?:ER|RE)E?D?\s+(?:SUR|ON|AT)\b/i);if(M)return{radius:parseFloat(M[1].replace(",",".")),radiusUnit:T(M[2])};let x=t.substring(e,e+80),R=(B=/^([^.]*?)\b(?:RADIUS|RAYON)\s*(?::|DE\s+|OF\s+)?\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i.exec(x))!=null?B:/^([^.]*?)\b(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+RADIUS\b/i.exec(x);if(R&&!/\d{4,7}\s*[NS]/i.test(R[1]))return{radius:parseFloat(R[2].replace(",",".")),radiusUnit:T(R[3])};let N=i&&t.match(/\bDANS\s+(?:UN\s+)?RAYON\s+(?:DE\s+)?(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+AUTOUR\b/i);if(N)return{radius:parseFloat(N[1].replace(",",".")),radiusUnit:T(N[2])};let I=i&&t.match(/\b(?:WITHIN\s+)?(?:A\s+)?(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+(?:\([^)]*\)\s+)?RADIUS(?:\s+CIRCLE)?\s+(?:AROUND|CENT(?:ER|RE)E?D?\s+ON)\s*(?:PSN\b|')/i);if(I)return{radius:parseFloat(I[1].replace(",",".")),radiusUnit:I[2].toUpperCase()};let h=i&&t.match(/\b(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+(?:\([^)]*\)\s+)?DE\s+RAYON\s+CENTREE?\s+SUR\s+PSN\b/i);if(h)return{radius:parseFloat(h[1].replace(",",".")),radiusUnit:T(h[2])};let v=i&&t.match(/\b(?:FATO|TLOF|SAFETY\s+AREA|AIRE\s+(?:DE\s+)?SECURITE|CIRCLE\s+OF|CERCLE\s+DE)\b[^.\n]{0,12}?\bDIAMET(?:RE|ER)\s*(?::|DE\s+)?\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\b/i);return v?{radius:parseFloat(v[1].replace(",","."))/2,radiusUnit:T(v[2])}:null}function j(t,n){return n==="KM"?t/1.852:n==="M"?t/1852:t}function z(t){let n=t.match(/\bRDL\s*:?\s*(\d{1,3})(?:DEG?)?\s*\/\s*(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+ARP\s+([A-Z]{4})\b/i);return n?{bearing:parseFloat(n[1]),distance:parseFloat(n[2].replace(",",".")),distanceUnit:n[3].toUpperCase(),ident:n[4].toUpperCase()}:null}function J(t,n){let e=t.distance*(t.distanceUnit==="NM"?1852:t.distanceUnit==="KM"?1e3:1),i=t.bearing*Math.PI/180,r=e*Math.cos(i),o=e*Math.sin(i),s=111320,a=Math.cos(n.lat*Math.PI/180);return{lat:n.lat+r/s,lon:n.lon+o/(a*s)}}var Pt={ft:1/0,ref:"STD",value:1/0,unit:"",unl:!0},Ft={ft:0,ref:"AGL",value:0,unit:"",sfc:!0};var Ut=/(\d{1,5}(?:\.\d+)?)\s*(FT|M)\b\s*(AMSL|MSL|AGL|ASFC|SFC)?/i,wt=/\bFL\s*(\d{1,3})\b/i,vt=/\bUNL(?:TD|IMITED)?\b/i,Gt=/\b(?:SFC|GND)\b/i;function H(t){var i;if(!t)return null;let n=Ut.exec(t);if(n){let r=parseFloat(n[1]),o=n[2].toUpperCase()==="M",s=((i=n[3])!=null?i:"").toUpperCase(),a=s==="AGL"||s==="ASFC"||s==="SFC";return{ft:o?r*3.28084:r,ref:a?"AGL":"AMSL",value:r,unit:o?"m":"ft"}}let e=wt.exec(t);if(e){let r=parseInt(e[1],10);return{ft:r*100,ref:"STD",value:r,unit:"FL"}}return vt.test(t)?Pt:Gt.test(t)?Ft:null}var d={zone:"#E30613",ctl:"#164194",classE:"#87B1E3",siv:"#00713C",dlg:"#004D91",ink:"#1D1D1B",inkSoft:"#3D3D3C",tra:"#C3854A"},W={low:"#EF7D00",mid:"#AB3A8D",high:d.zone},C={[d.zone]:"#9B040D",[d.ctl]:"#0D2A62",[d.classE]:"#0D2A62",[d.siv]:"#004726",[d.dlg]:"#003564",[d.ink]:"#000000",[d.inkSoft]:"#1D1D1B",[d.tra]:"#8F5D2E",[W.low]:"#A85800",[W.mid]:"#73265E"},Jn={civil:d.ctl,military:"#E52E15",militaryGlyph:d.zone,restrictedFill:"#c9ccd1",restrictedRing:"#3a4250",closedInk:d.ink},qn={radionav:d.ctl,ils:"#d2691e",waypoint:"#5a6470",unserviceable:"#878d96"},te=d.ctl;var Bt="#D9314C",kt=.35,ne=`color-mix(in srgb, ${Bt} ${100*kt}%, transparent)`,ee={controlled:d.ctl,restricted:d.zone,activity:"#f0767d",trafficmgmt:d.ink,transit:d.tra,siv:d.siv,fir:d.ink};var re={controlled:C[d.ctl],restricted:C[d.zone],activity:C[d.zone],trafficmgmt:C[d.ink],transit:C[d.tra],siv:C[d.siv],fir:C[d.ink]},ie={controlled:d.ctl,restricted:d.zone,activity:d.zone,trafficmgmt:d.ink,transit:d.tra,siv:d.siv,fir:d.ink};var _t=new Set(["TMA","CTA","LTA","CTR","ATZ","UTA","R","D","P","TRA","TSA","CBA","TMZ","RMZ","TMZ-RMZ","ADIZ","FIR","UIR","OCA"]),le=new Map([..._t].map(t=>[t,new RegExp(`(^|[^A-Z0-9])${t}([^A-Z0-9]|$)`)]));var Ht=["classA","classB","classC","classD","classE","restricted","military","trafficmgmt","other","activity","fir","siv"],Wt=Ht.filter(t=>t!=="fir"),De=Wt.filter(t=>t!=="siv");var w=111320;function Zt(t){let n=1/0,e=1/0,i=-1/0,r=-1/0;for(let[o,s]of t)o<n&&(n=o),o>i&&(i=o),s<e&&(e=s),s>r&&(r=s);return{minLat:n,minLon:e,maxLat:i,maxLon:r}}function $t(t,n,e,i){let r=(i.lon-e.lon)*(t.lat-e.lat)-(i.lat-e.lat)*(t.lon-e.lon),o=(i.lon-e.lon)*(n.lat-e.lat)-(i.lat-e.lat)*(n.lon-e.lon),s=(n.lon-t.lon)*(e.lat-t.lat)-(n.lat-t.lat)*(e.lon-t.lon),a=(n.lon-t.lon)*(i.lat-t.lat)-(n.lat-t.lat)*(i.lon-t.lon);return r*o<0&&s*a<0}function q(t){let n=t.length;for(let e=0;e<n;e++)for(let i=e+2;i<n;i++)if(!(e===0&&i===n-1)&&$t(t[e],t[(e+1)%n],t[i],t[(i+1)%n]))return!0;return!1}function tt(t){let n=t.length,e=t.reduce((r,o)=>r+o.lat,0)/n,i=t.reduce((r,o)=>r+o.lon,0)/n;return t.slice().sort((r,o)=>Math.atan2(r.lat-e,r.lon-i)-Math.atan2(o.lat-e,o.lon-i))}function Kt(t){let n=0,e=t.length;for(let i=0;i<e;i++){let r=(i+1)%e;n+=t[i].lat*t[r].lon,n-=t[r].lat*t[i].lon}return Math.abs(n)/2}function nt(t,n,e){var l,f;let i=n.substring(Math.max(0,e-100),e),r=(f=(l=i.match(/\bARC\s+(ANTI[- ]?)?HORAIRE\s+DE\s+(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+DE\s+RAYON\s+CENTRE[E]?\s+SUR[\s,]*$/i))!=null?l:i.match(/(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+RADIUS\s+((?:REVERSE|ANTI[- ]?|COUNTER[- ]?)\s*)?CLOCKWISE\s+ARC(?:US)?\s+CENT(?:ER|RE)E?D?\s+(?:ON|AT|OVER)[\s,]*$/i))!=null?f:i.match(/\b((?:REVERSE|ANTI[- ]?|COUNTER[- ]?)\s*)?CLOCKWISE\s+ARC(?:US)?\s+OF\s+(?:AN?\s+)?(\d+(?:[.,]\d+)?)\s*(NM|KM|METRES?|M)\s+RADIUS\s+CENT(?:ER|RE)E?D?\s+(?:ON|AT|OVER)[\s,]*$/i);if(!r)return;let o=r[1]!=null&&/^[\d.,]+$/.test(r[1]),s=o?r[1]:r[2],a=o?r[2]:r[3],c=!!(o?r[3]:r[1]),u=a.toUpperCase();(u==="METRES"||u==="METRE")&&(u="M"),t.arcRadius=parseFloat(s.replace(",",".")),t.arcRadiusUnit=u,c&&(t.arcCcw=!0),delete t.radius,delete t.radiusUnit}function Yt(t,n,e,i,r,o=!1){let s=i*(r==="NM"?1852:r==="KM"?1e3:1),a=Math.cos(n.lat*Math.PI/180),c=Math.atan2(t.lat-n.lat,(t.lon-n.lon)*a),u=Math.atan2(e.lat-n.lat,(e.lon-n.lon)*a),l=o?u-c:c-u;for(;l<=0;)l+=2*Math.PI;let f=16,b=[];for(let p=1;p<f;p++){let m=o?c+l*(p/f):c-l*(p/f);b.push({original:"arc",lat:n.lat+Math.sin(m)*s/w,lon:n.lon+Math.cos(m)*s/(a*w),type:"psn"})}return b}function et(t){var i,r;if(!t.some(o=>o.arcRadius!=null))return t;let n=t.length,e=[];for(let o=0;o<n;o++){let s=t[o];if(s.arcRadius==null){e.push(s);continue}let a=t[(o-1+n)%n],c=t[(o+1)%n];e.push(...Yt(a,s,c,s.arcRadius,(i=s.arcRadiusUnit)!=null?i:"NM",(r=s.arcCcw)!=null?r:!1))}return e}function rt(t){for(let n=1;n<t.length;n++){for(;t[n].lon-t[n-1].lon>180;)t[n].lon-=360;for(;t[n].lon-t[n-1].lon<-180;)t[n].lon+=360}}var Qt=6371e3;function F(t,n,e,i){let r=i/Qt,o=e*Math.PI/180,s=t*Math.PI/180,a=n*Math.PI/180,c=Math.sin(s)*Math.cos(r)+Math.cos(s)*Math.sin(r)*Math.cos(o),u=Math.asin(c),l=Math.sin(o)*Math.sin(r)*Math.cos(s),f=Math.cos(r)-Math.sin(s)*c,b=a+Math.atan2(l,f);return{lat:u*180/Math.PI,lon:(b*180/Math.PI+540)%360-180}}function Xt(t,n){return t*w*w*Math.cos(n*Math.PI/180)}function jt(t){let n=t.reduce((e,i)=>e+i.lat,0)/t.length;return Xt(Kt(t),n)}function zt(t){return Math.PI*t*t}function Jt(t){return t.isPolygon&&t.coordinates.length>=3}function it(t){if(Jt(t)){let e=t.coordinates.map(i=>[i.lat,i.lon]);return[{kind:"ring",ring:e,bbox:Zt(e),areaM2:jt(t.coordinates)}]}let n=[];for(let e of t.coordinates){if(e.radius==null||!e.radiusUnit||e.type==="qualifierLine")continue;let i=j(e.radius,e.radiusUnit)*1852,r=Math.cos(e.lat*Math.PI/180)||1,o=i/w,s=i/(w*r);n.push({kind:"circle",lat:e.lat,lon:e.lon,radiusM:i,bbox:{minLat:e.lat-o,minLon:e.lon-s,maxLat:e.lat+o,maxLon:e.lon+s},areaM2:zt(i)})}return n}var st=200;function at(t){let n=t.match(/\b(?:LONGUEUR(?:\s+AXE)?|LENG(?:TH|HT)|L?LEN)\b\s*:?\s*(\d+(?:[.,]\d+)?)\s*(M|KM|NM|METRES?)\b/i);if(!n)return null;let e=parseFloat(n[1].replace(",",".")),i=n[2].toUpperCase();if(i==="KM"?e*=1e3:i==="NM"&&(e*=1852),!(e>0))return null;let r=t.match(/\b(?:AXE|AXIS)\s*:?\s*(?:PISTE|RWY|RUNWAY)\s+(\d{2})[LRC]?\s*\/\s*\d{2}[LRC]?\b/i);if(r)return ot(t,{bearingDeg:parseInt(r[1],10)*10%360,lengthM:e});let o=t.match(/\b(?:AXE|AXIS|AXOS|ORIENTATION)\b(?:[^\n/]*?\bORIENTEE?D?\b)?\s*:?\s*(\d{2,3})\s*\/\s*(\d{2,3})\b/i);return o?ot(t,{bearingDeg:parseInt(o[1],10)%360,lengthM:e}):null}function ot(t,n){let e=t.match(/\b(?:LARGEUR|WIDTH)\b\s*:?\s*(\d+(?:[.,]\d+)?)\s*(M|KM|NM|METRES?)\b(.{0,50})/i);if(!e)return n;let i=parseFloat(e[1].replace(",",".")),r=e[2].toUpperCase();return r==="KM"?i*=1e3:r==="NM"&&(i*=1852),i>0?(/PART\s+ET\s+D'AUTRE|EACH\s+(?:PART|SIDE)|EITHER\s+SIDE/i.test(e[3])&&(i*=2),G(U({},n),{widthM:i})):n}function ct(t,n,e){let i=n.lengthM/2,r=e/2,o=F(t.lat,t.lon,n.bearingDeg,i),s=F(t.lat,t.lon,n.bearingDeg+180,i),a=n.bearingDeg+90,c=n.bearingDeg-90;return[F(o.lat,o.lon,a,r),F(s.lat,s.lon,a,r),F(s.lat,s.lon,c,r),F(o.lat,o.lon,c,r)].map(l=>({original:"corridor",lat:l.lat,lon:l.lon,type:"psn"}))}function ut(t,n){var s,a;let e=t?t.toUpperCase():"",i=qt(e),r=V(e,nn);if(i&&r)return(n!=null?n:"").slice(1,2)==="W"?r.kind:i.kind;let o=(s=i!=null?i:r)!=null?s:V(e,en);return o?o.kind:(a=tn[n?n.slice(1,3):""])!=null?a:""}function qt(t){let n=/\bOBST(?:ACLE)?S?\b/.exec(t);if(n){let e=V(t.slice(n.index),lt);if(e)return{kind:e.kind,at:e.at+n.index}}return V(t,lt)}function V(t,n){let e=null;for(let i of n){let r=i.re.exec(t);r&&(e===null||r.index<e.at)&&(e={kind:i.kind,at:r.index})}return e}var tn={WP:"parachute",WB:"voltige",WC:"balloon",WL:"balloon",WM:"firing",WD:"blasting",WH:"blasting",BU:"bird",OL:"balisage",WO:"laser"},lt=[{kind:"crane",re:new RegExp("\\b(GRUES?|(?<!\\bSAND\\s?HILL\\s)CRANES?|CANES?|CRAENS?|MOBILECRANES?)\\b|\\bOBST\\s+RIGS?\\b|\\bOBST\\s+SCISSOR\\s+LIFTS?\\b|\\bENGINS?\\s+DE\\s+LEVAGE\\b|\\bLIFTING\\s+EQUIPMENT\\b|\\bENGINS?\\s+DE\\s+CHANTIER\\b|\\bENGINS?\\s+BTP\\b|\\bENGINS?\\s+(?:DE\\s+)?TRAVAUX\\s+PUBLICS?\\b|\\bCONSTRUCTION\\s+(?:MACHINERY|EQUIPMENTS?)\\b|\\bBUILDING\\s+MACHINES?\\b|\\bWORK(?:ING)?\\s+MACHINES?\\b|\\bNACELLES?\\b|\\bGONDOLAS?\\b")},{kind:"turbine",re:/\b(EOLIENNES?|EOLIENS?|WIND\s*TURBINE?S?|WINTURBINES?|WIND\s*FARM|WIND\s*PARK|WINFARM|WINDMILLS?|WTG)\b/},{kind:"metmast",re:new RegExp("\\bMET\\s+MAST\\b|\\bMEASUREMENT\\s+MAST\\b|\\bME(?:A?SURING|SAURING)\\s+MAST\\b|\\bOBST\\s+MAST\\b|\\bOBST\\s+ANEMOMETRIC\\b|(?<!\\bDRILL?(?:ING)?\\s+)\\bMASTS?\\b(?!\\s+(?:'[^']*'\\s+)?OF\\s+(?:A\\s+)?(?:TRANSMISSION|POWER)\\s+LINES?\\b)|(?<!-)\\bMATS?\\b(?!\\s+RADIO\\b)")},{kind:"antenna",re:/\b(ANTENNES?|ANTENNAS?|PYLONES?|PYLONS?)\b|\bOBST\s+TOWER\b(?!\s+CRANES?\b)|\bOBST\s+RADIO\b|\bOBST\s+POLES?\b|\b(?:RADIO|RDO|TV|COMMUNICATIONS?|TELECOM\w*|NDB|VOR|VHF|RADAR|PHONE|TRANSMI\w*)\s+MASTS?\b|\bRTM\s+(?:RTM\s+)?(?:[A-Z]+\s+){1,2}MASTS?\b|\bMATS?\s+RADIO\b/},{kind:"chimney",re:/\b(CHEMINEES?|CHIMNEYS?)\b|\bOBST\s+STACK\b|\bSMOKE\s+STACKS?\b/},{kind:"powerline",re:/\bLIGNES?\s+(TRES\s+)?HAUTE\s+TENSION\b|\bLIGNES?\s+ELECTRIQUES?\b|\bLIGNES?\s+T?HT\b|\bPOWER\s+LINES?\b|\bPWR\s+LINES?\b|\bTRANSMISSION\s+LINES?\b|\bHIGH[\s-]+(?:VOLTAGE|TENSION)\s+(?:LINES?|MASTS?)\b|\bHV\s+LINES?\b/},{kind:"cableway",re:/\bCABLEWAYS?\b|\bCABLE\s+CARS?\b|\bTELEPHERIQUES?\b|\bREMONTEES?\s+MECANIQUES?\b|\bTELESIEGES?\b|\bTELECABINES?\b|\bTELESKIS?\b|\bTYROLIENNES?\b|\bZIP\s*LINES?\b/},{kind:"terrain",re:/\bOBST\s+HILLS?\b|\bOBST\s+TERRAIN\b/},{kind:"trees",re:/\b(ARBRES?|TREES?|VEGETAL|VEGETAUX|VEGETATIONS?|FOREST|FORETS?|PLANTS|WOODED|BOISEES?)\b/}],nn=[{kind:"balloon",re:/\bBALLOONS?\b|\bBALLONS?\b|\bKITES?\b|\bAEROSTATS?\b|\bMONTGOLFIERES?\b/},{kind:"voltige",re:/\bVOLTIGE\b|\bAEROBATICS?\b|\bAIRSHOWS?\b|\bAIR\s+SHOWS?\b|\bAIR\s+DISPLAYS?\b|\bAERIAL\s+DISPLAYS?\b|\bAIR\s+EVENTS?\b|\bPRESENTATIONS?\s+AERIENNES?\b|\bMANIFESTATIONS?\s+AERIENNES?\b|\bMEETINGS?\s+AERIENS?\b/},{kind:"aeromodelisme",re:/\bAEROMODEL\w*\b|\bAEM\b|\b(?:(?:LARGE\s+|SMALL\s+)?(?:GLIDERS?|PLANEURS?|ULM|DRONES?|AVIONS?|ACFT|AIRCRAFT|HELICOPTERES?)\s+)?MODD?ELL?\s+(?:AIRCRAFT|ACFT|FLY(?:ING)?|ACT\w*)\b/},{kind:"paragliding",re:/\b(?:(?:TREUILS?|TREUILLAGES?|WINCH(?:ING|ED)?)\s+)?(PARAPENTES?|PARAGLIDERS?|PARAGLIDING|HANG\s+GLIDING|VOL\s+LIBRE)\b/},{kind:"glider",re:/\b(?:(?:TREUILS?|TREUILLAGES?|WINCH(?:ING|ED)?)\s+)?(PLANEURS?|VOL\s+A\s+VOILE|VELIVOLES?|GLIDERS?|GLIDING)\b/},{kind:"paragliding",re:/\bTREUILLAGES?\b|\bTREUILS?\b|\bWINCH(?:ING|ED)?\b/},{kind:"parachute",re:/\bPARACHUTE\b|\bPARACHUTING\b|\bPARACHUTAGES?\b|\bPARACHUTISTES?\b|\bSKYDIVING\b|\bPJE\b|\bDROP\s+ZONES?\b|\bWINGSUITS?\b/},{kind:"drone",re:/\b(UAS?|UAV|RPAS?|DRONES?|UNM?MANN?ED(?:\s+[A-Z-]+){0,2}\s+(?:AI?R?CRAFTS?|ACFT|AERIAL|FLIGHTS?)|REMOTELY\s+PILOTED|REMOTE\s+PILOTS?|REMOTE\s+CONTROLL?ED|BVLOS|SANS\s+EQUIPAGE|TELEPILOTES?)\b/},{kind:"firing",re:/\bGUNS?\b|\bFIRING\b|\bSHOOTING\b|\bROCKETS?\b|\bMISSILES?\b|\bTIRS?\b|\bFRNG\b/},{kind:"blasting",re:/\bBLASTING\b|\bDEMOLITION\b|\bEXPLOSIVES?\b|\bEXPLOSIFS?\b|\bFIRE\s*WORKS?\b|\bFEUX?\s+D'ARTIFICE\b|\bARTIFICES?\b|\bMINAGE\b|\bDEMINAGE\b|\bPYROTECHNICS?\b|\bPYROTECHNIQUES?\b/},{kind:"bird",re:/\bBIRDS?\b|\bWILDLIFE\s+HAZARD\b|\bOISEAUX?\b|\bAVIAIRES?\b/},{kind:"laser",re:/\bLASER\b/}],en=[{kind:"balisage",re:/\bBALISAGES?\b(?!\s*(?:[:=]|NIL\b))|\bBEACONING\b(?!\s*(?:[:=]|NIL\b))|\bPHARE\s+DE\s+DANGER\b|\bOBST(?:ACLE)?\s+(?:LIGHTS?|LGTS?|LIGHTING)\b|\bLIG(?:HT|TH)ING\b(?!\s*(?:[:=]|NIL\b))|\bLGTS?\b(?!\s*(?:[:=]|NIL\b))|\bLIGHTS\b(?!\s*(?:[:=]|NIL\b))|\bFL(?:AS|SA)HING\s+LIGHTS?\b|\bECLAIRAGES?\b(?!\s*(?:[:=]|NIL\b))|\bFEUX\b(?!\s*(?:[:=]|NIL\b))|\bFEU\s+A\s+ECLATS\b/},{kind:"ulm",re:/\bULM\b|\bMICRO\s?LIGHTS?\b|\bULTRA[\s-]?LIGHTS?\b/}];var rn=new Set(["AS","AU","AW","AC","UI","UM","UR","CD","GD","CU","GS","ST","IN","WA","BD"]),on=new Set(["AK","AO","ER","RO","TR","NN","AX","RA","CO","EN","NZ","BE","GE"]);function ft(t){return typeof t!="string"||!/^Q[A-Z]{4}$/.test(t)?!1:rn.has(t.slice(3,5))}function dt(t){return typeof t!="string"||!/^Q[A-Z]{4}$/.test(t)?!1:on.has(t.slice(3,5))}var sn=/\b(?:BACK|RETURNED|RESTORED)\s+(?:IN|TO)\s+(?:SERVICE|SVC|OPERATION)\b|\bREINSTATED\b|\bREMIS(?:E|ES)?\s+EN\s+(?:SERVICE|SVC)\b|\bRETOUR\s+EN\s+(?:SERVICE|SVC)\b|\bRETABLIE?S?\b|\bVUELT[OA]\s+AL\s+SERVICIO\b|\bRESTABLECID[OA]S?\b/,an=/\bU\s*\/\s*S\b|\bUNSERVICEABLE\b|\bUNUSABLE\b|\bOUT\s+OF\s+(?:SERVICE|SVC|ORDER|USE)\b|\bNOT\s+(?:AVAILABLE|AVBL|USABLE)\b|\bUNAVAILABLE\b|\bINOPERATIVE\b|\bINOP\b|\bWITHDRAWN\b|\bDECOMMISSIONED\b|\bHORS\s+(?:SERVICE|SVC)\b|\bHORS\s+D'?USAGE\b|\bINDISPONIBLES?\b|\bINUTILISABLES?\b|\bNON\s+UTILISABLES?\b|\bRETIRE\s+DU\s+SERVICE\b|\bFUERA\s+DE\s+SERVICIO\b|\bNONS?\s+DISPONIBLES?\b|\bNO\s+DISPONIBLE\b|\bINUTILIZABLE\b/;function cn(t){if(!t)return"";let n=t.toUpperCase();return sn.test(n)?"restored":an.test(n)?"unserviceable":""}function bt(t,n){return ft(n)?"unserviceable":dt(n)?"restored":cn(t)}function pt(t,n){let e=parseInt(t.substring(0,n),10),i=parseInt(t.substring(n,n+2),10),r=t.substring(n+2),o=r.length>2&&!r.includes(".")?parseFloat(r.substring(0,2)+"."+r.substring(2)):parseFloat(r);return e+i/60+o/3600}function Z(t){t=t.trim().replace(/,/g,".");let n=t.match(/(\d{6,9}(?:\.\d+)?)\s*([NS])?\s+(\d{6,9}(?:\.\d+)?)\s*([EW])?/i);if(n||(n=t.match(/(\d{6,7}(?:\.\d+)?)([NS])?(\d{7,8}(?:\.\d+)?)([EW])?/i)),!n){let u=t.match(/^(\d{2})(\d{2}(?:\.\d+)?)([NS])\s*(\d{3})(\d{2}(?:\.\d+)?)([EW])/i);if(!u)return null;let l=parseInt(u[1],10)+parseFloat(u[2])/60,f=parseInt(u[4],10)+parseFloat(u[5])/60;return{lat:u[3].toUpperCase()==="S"?-l:l,lon:u[6].toUpperCase()==="W"?-f:f}}let e=n[1],i=(n[2]||"N").toUpperCase(),r=n[3],o=(n[4]||"E").toUpperCase(),s=r.includes(".")?r.indexOf("."):r.length;if(s===6&&(r="0"+r),s===7&&!r.includes(".")&&(r[0]==="0"||e.length===6||e.includes(".")?r=r+"0":r="0"+r),r.length===8&&r[0]==="0"&&!r.includes(".")&&parseInt(r.substring(3,5),10)>59&&(r=r.substring(1)),r.length===8&&!r.includes(".")&&parseInt(r.substring(0,3),10)>180&&(r="0"+r),parseInt(e.substring(2,4),10)>59||parseInt(r.substring(3,5),10)>59)return null;let a=pt(e,2),c=pt(r,3);return a<=90&&c<=180?(i==="S"&&(a=-a),o==="W"&&(c=-c),{lat:a,lon:c}):null}var ln=["LATERAL\\s+LIMITS?","LIMITES?\\s+LATERALES?","GRANICE\\s+POZIOME"],un=["AREA","SAHA"],gt=new RegExp("\\b("+ln.join("|")+"|"+un.join("|")+"|WI\\s+COORDS?|FLW\\s+COORDS)\\b","i"),fn=/\bRESTRICTED\s+IN\s+AREA\b/i,Rt=/\d{4,7}(?:[.,]\d+)?[NS](?:\s+|\s*,\s*)\d{5,8}(?:[.,]\d+)?[EW]\s*[-]\s*\d{4,7}(?:[.,]\d+)?[NS](?:\s+|\s*,\s*)\d{5,8}(?:[.,]\d+)?[EW]/i;function dn(t){let n={},e=/(?:^|\s)([QABCDEFG])\)/g,i=/\s*(?:SFC|GND|UNL|FL\s?\d|\d)/y,r=[],o=new Map,s=new Set,a;for(;(a=e.exec(t))!==null;){let c={letter:a[1],matchStart:a.index,contentStart:a.index+a[0].length};if(a[1]==="F"||a[1]==="G"){i.lastIndex=c.contentStart,i.test(t)&&o.set(a[1],c);continue}s.has(a[1])||s.has("E")||(s.add(a[1]),r.push(c))}r.push(...o.values()),r.sort((c,u)=>c.matchStart-u.matchStart);for(let c=0;c<r.length;c++){let u=r[c].contentStart,l=c+1<r.length?r[c+1].matchStart:t.length;n[r[c].letter]=t.substring(u,l).trim()}return n}function bn(t){let n=t.split(/\s*\/\s*/);if(n.length<8)return null;let e=n[0],i=n[1],r=n[2],o=n[3],s=n[4],a=/^\d{3}$/.test(n[5])?parseInt(n[5],10):NaN,c=/^\d{3}$/.test(n[6])?parseInt(n[6],10):NaN,l=n[7].match(/^(\d{4})([NS])(\d{5})([EW])(\d{3})?$/i);if(!l)return null;let f=parseInt(l[1].substring(0,2),10),b=parseInt(l[1].substring(2,4),10),p=parseInt(l[3].substring(0,3),10),m=parseInt(l[3].substring(3,5),10),E=f+b/60,g=p+m/60;l[2].toUpperCase()==="S"&&(E=-E),l[4].toUpperCase()==="W"&&(g=-g);let M=l[5]?parseInt(l[5],10):null;return{fir:e,code:i,traffic:r,purpose:o,scope:s,lower:a,upper:c,lat:E,lon:g,radius:M}}function pn(t,n){let e=null,i=null,r=!1,o=!1,s=a=>{let c=a.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);if(c)return new Date(Date.UTC(+c[1],+c[2]-1,+c[3],+c[4],+c[5]));if(c=a.match(/\b(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\b/),c){let u=+c[1];return new Date(Date.UTC(u>=70?1900+u:2e3+u,+c[2]-1,+c[3],+c[4],+c[5]))}return null};if(t.B&&(e=s(t.B)),t.C)if(/\bPERM\b/i.test(t.C))r=!0;else{let a=t.C.replace(/\s*EST\b/i,"");a!==t.C&&(o=!0),i=s(a),i&&i.getUTCFullYear()>=2038&&(r=!0,i=null,o=!1)}if(!e&&!i&&!r){let a=n.match(/DU:\s*(\d{2})\s+(\d{2})\s+(\d{4})\s+(\d{2}):(\d{2})/);a&&(e=new Date(Date.UTC(+a[3],+a[2]-1,+a[1],+a[4],+a[5])));let c=n.match(/AU:\s*(.*?)(?:\n|$)/);if(c){let u=c[1].trim();if(/\bPERM\b/i.test(u))r=!0;else{/\bEST\b/i.test(u)&&(o=!0);let l=u.match(/(\d{2})\s+(\d{2})\s+(\d{4})\s+(\d{2}):(\d{2})/);l&&(i=new Date(Date.UTC(+l[3],+l[2]-1,+l[1],+l[4],+l[5]))),i&&i.getUTCFullYear()>=2038&&(r=!0,i=null,o=!1)}}}return{start:e,end:i,permanent:r,estimated:o}}function mn(t){return t.split(`
+`).map(n=>n.trim()).filter(n=>n.length>0).join(`
+`)}function An(t){return t.replace(/(-\d{0,6})\n(\d{1,7}[NS])(\s*[,\s]\s*\d{4,8}[EW])/g,(n,e,i,r)=>/^\d{4,7}[NS]$/.test(e.slice(1)+i)?e+i+r:n)}function En(t,n){if(t!=="NOTAMR")return{replaces:null,content:n};let e=n.match(/^\s*((?:[A-Z]{4}[\s-])?[A-Z]\d+\/\d+)\s*(?:\n|$)/);return e?{replaces:e[1].trim(),content:n.slice(e[0].length)}:{replaces:null,content:n}}function $(t){return gt.test(t)&&!fn.test(t)}var mt=String.raw`\d{4,7}(?:[.,]\d+)?\s*[NS][\s,\-/]*\d{5,8}(?:[.,]\d+)?\s*[EW]`,gn=new RegExp(`${mt}[^.]{0,70}?\\b(?:RADIUS|RAYON)\\b|\\b(?:RADIUS|RAYON)\\b[^.]{0,70}?${mt}`,"i");function Rn(t,n){let e=/\bPSN\b/i.test(t),i=/\bCENT(?:RE|ER)E?D?\b/i.test(t),r=/\bOBST(?:ACLES?)?\b/i.test(t),o=n!=null&&/\/\s*QO[BL]/.test(n),s=gn.test(t),a=/\bPOSITION\b[^.\n]{0,30}?[:-]\s*\d{4,8}(?:[.,]\d+)?\s*[NS]/i.test(t);return e||a||i||r||o||s||$(t)||Rt.test(t)}function Sn(t){let n=new RegExp(gt.source,"gi"),e;for(;(e=n.exec(t))!==null;){let i=t.substring(e.index+e[0].length),r=new RegExp("^(.{0,40}?)(?:\\d{4,7}(?:\\.\\d+)?[NS]\\s+\\d{5,8}(?:\\.\\d+)?[EW]|\\d{6}[NS]\\d{7}[EW])","is").exec(i);if(r&&!/\b(?:PSN|POSITION)\b[^\n]*$/i.test(r[1]))return e.index}return 0}function At(t,n,e){let i={original:t.trim(),lat:n.lat,lon:n.lon,type:"psn"};return e&&(i.radius=e.radius,i.radiusUnit=e.radiusUnit),i}function Et(t,n){var s;let e=(s=n.index)!=null?s:0,i=t.substring(Math.max(0,e-30),e),r=i.includes(`
+`)?i.substring(i.lastIndexOf(`
+`)+1):i,o=t.substring(e+n[0].length);return/\b(?:PSN|POSITION)\b/i.test(r)&&!/^\s*-\s*\d{4,7}/i.test(o)}function In(t,n){let e=[],i=[],r=new Set,o=/(\d{4,9}(?:[.,]\d+)?)\s*([NS])(?:\s+|\s*[,\-/]\s*)?(\d{5,9}(?:[.,]\d+)?)\s*([EW])/gi,s=[...t.matchAll(o)].filter(f=>Z(f[1]+f[2]+" "+f[3]+f[4])),a=s.filter(f=>Et(t,f)).length===1,c=s.length===1,u,l=!1;for(;(u=o.exec(t))!==null;){let f=u[1]+u[2]+" "+u[3]+u[4],b=Z(f);if(!b)continue;if(Et(t,u)){let m=_(t,u.index,u.index+u[0].length,a);e.push([At(f,b,m)]);continue}if(u.index<n)continue;let p=`${b.lat.toFixed(6)}_${b.lon.toFixed(6)}`;if(r.has(p))!l&&i.length>0&&(e.push([...i]),i.length=0,r.clear(),l=!0);else{l=!1,r.add(p);let m=_(t,u.index,u.index+u[0].length,c),E=At(f,b,m);nt(E,t,u.index),i.push(E)}}return{groups:e,open:i}}function Ln(t,n){if(n.length!==0)if(n.length>=2&&n.every(e=>e.radius!=null))for(let e of n)t.push([e]);else t.push(n)}function hn(t){if(t.length<=1)return t;let n=o=>`${o.lat.toFixed(3)}_${o.lon.toFixed(3)}`,e=o=>o.map(n).join("|"),i=new Set,r=[];for(let o of t){if(o.length<3){r.push(o);continue}let s=e(o);i.has(s)||(i.add(s),r.push(o))}return r}function Tn(t,n){if(!t||!Rn(t,n))return[];let e=$(t)?Sn(t):0,{groups:i,open:r}=In(t,e);return Ln(i,r),hn(i)}function Nn(t,n,e){var r;if(!n||e!=="voltige"||t.length!==1||t[0].length!==1)return!1;let i=at(n);return i?(t[0]=ct(t[0][0],i,(r=i.widthM)!=null?r:st),!0):!1}function yn(t,n,e){if(!t||!n)return null;let i=z(t);if(!i)return null;let r=n(i.ident);if(!r)return e==null||e(i.ident),null;let o=J(i,r);return[{original:`RDL ${i.bearing}/${i.distance}${i.distanceUnit} ARP ${i.ident}`,lat:o.lat,lon:o.lon,type:"psn"}]}function Cn(t,n){var e,i;return[{original:(e=t.split(/\s*\/\s*/).pop())!=null?e:"",lat:n.lat,lon:n.lon,radius:(i=n.radius)!=null?i:void 0,radiusUnit:n.radius!=null?"NM":void 0,type:"qualifierLine"}]}function Mn(t){if(!t)return[];let n=t.match(/([A-Z]{4}(?:\s+[A-Z]{4})*)/i);if(!n)return[];let e=new Set;return n[1].split(/\s+/).filter(i=>{let r=i.toUpperCase();return e.has(r)?!1:(e.add(r),!0)})}function xn(t,n,e){if(e&&t.length>=3)return!0;if(t.length<3||!n)return!1;let i=/\(\s*\d{4,7}\s*[NS]\s+\d{5,8}\s*[EW]\s*\)/i.test(n),r=Rt.test(n),o=t[0],s=t[t.length-1],a=t.length>=4&&Math.abs(o.lat-s.lat)<.001&&Math.abs(o.lon-s.lon)<.001,c=t.some(u=>u.arcRadius!=null);return $(n)||i||r&&t.length>=4||a||c}function On(t){var r,o,s;let n=/(?:^|\n)\s*((?:[A-Z]{4}[\s-])?[A-Z]\d+\/\d+)\s*(NOTAM[NRC]?)?/gi,e=[...t.matchAll(n)],i=[];for(let a=0;a<e.length;a++){let c=e[a],u=(r=c.index)!=null?r:0,l=(s=(o=e[a+1])==null?void 0:o.index)!=null?s:t.length,f=c[1].trim(),b=(c[2]||"").toUpperCase(),p=t.slice(u+c[0].length,l),m=b!==""||/^\s*(?:[QA]\)|DU\s*:)/.test(p),E=i[i.length-1];!m&&E?(E.content+=`
+`+f+(p?" "+p:""),E.end=l):i.push({id:f,type:b,content:p,start:u,end:l})}return i}function St(t,n={}){var o,s,a,c,u;let e=n.lookupAirport,i=[],r=new Map;for(let l of On(t)){if(l.type==="NOTAMC")continue;let f=l.id,b=l.content.replace(/\s+/g," ").trim(),p=r.get(f);if(p!=null){if(p===b)continue;let S=/(?:^|\s)A\)\s*([A-Z]{4})/.exec(l.content),D=/(?:^|\s)Q\)\s*([A-Z]{4})/.exec(l.content),P=(s=(o=S==null?void 0:S[1])!=null?o:D==null?void 0:D[1])!=null?s:"";if(f=P?`${P}-${l.id}`:l.id,r.has(f))continue}r.set(f,b);let m=En(l.type,l.content),E=m.replaces,g=m.content,M=/\n[^\S\n]*\n/g,x;for(;(x=M.exec(g))!==null;)if(!/(?:^|\s)[A-G]\)/.test(g.substring(x.index+x[0].length))){g=g.substring(0,x.index);break}let R=dn(g),N=pn(R,g),I=R.E?An(R.E):null,h=R.Q,v=H((a=R.F)!=null?a:null),B=H((c=R.G)!=null?c:null),O=Tn(I,h),L=h?bn(h):null,K=ut(I,L==null?void 0:L.code),It=Nn(O,I,K);if(O.length===0){let S=yn(I,e,n.onUnresolvedAnchor);S&&O.push(S)}if(O.length===0&&L&&h&&O.push(Cn(h,L)),O.length===0){(u=n.onUnplaced)==null||u.call(n,g);continue}let Lt=Mn(R.A);for(let S of O){let D=xn(S,I,It),P=D&&q(S)?tt(S):S;D&&(P=et(P),rt(P)),i.push({id:f,fullContent:mn(g),coordinates:P,icaoCodes:Lt,isPolygon:D,startDate:N.start,endDate:N.end,permanent:N.permanent,estimated:N.estimated,qCode:L?L.code:"",obstacleType:K,serviceStatus:bt(I,L?L.code:""),qualifier:L,fgLower:v,fgUpper:B,replaces:E})}}return i}return Ot(Dn);})();
+try{window.LoxoNotam=LoxoNotam;}catch(e){}
+</script>
+<!-- LOXO_NOTAM:fin -->
 <script>
 window.__TRACE_MARKUP="\n\n<header>\n  <div class=\"hdr-row1\">\n    <span class=\"airac-badge\" id=\"airacBadge\" title=\"Cycle AIRAC des données SIA\">{{AIRAC}}</span>\n    \n    <span class=\"airac-badge\" id=\"linkBadge\" style=\"background:#16a34a\">Map liée</span>\n    <button class=\"round-btn\" id=\"centerLfpn\" title=\"Centrer : sur la trace de navigation si présente, sinon votre aérodrome du profil (défaut LFPN)\">\n      <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/></svg>\n    </button>\n    \n    <button class=\"btn ghost\" id=\"mapUndo\" title=\"Annuler le dernier changement de la trace sur la carte\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7v6h6\"/><path d=\"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13\"/></svg></button>\n    <button class=\"btn ghost\" id=\"syncLogBtn\" disabled title=\"La trace a été modifiée sur la carte — cliquer pour mettre à jour le log de nav\">\n      <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-1px\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg> MAJ Log</button>\n    <button class=\"btn ghost\" id=\"mapRedo\" title=\"Rétablir le changement de trace annulé\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 7v6h-6\"/><path d=\"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13\"/></svg></button>\n    <span style=\"flex:1 1 auto\"></span>\n    <button class=\"btn ghost\" id=\"restart\" title=\"Recommencer (effacer la route)\" style=\"margin-right:6px\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-1px;margin-right:2px\"><path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"/><path d=\"M3 3v5h5\"/></svg>Recommencer</button>\n      </div>\n  <div class=\"controls one-line\">\n    <div class=\"field\">\n      <div class=\"seg seg3\" id=\"routeSeg\">\n        <button class=\"seg-b active\" data-r=\"aller\">Aller</button>\n        <button class=\"seg-b\" data-r=\"retour\">Retour</button>\n        <button class=\"seg-b seg-rev\" data-act=\"reverse\" title=\"Créer le trajet inverse : retour depuis l’aller, ou aller depuis le retour si celui-ci est sélectionné\"><svg width=\"15\" height=\"13\" viewBox=\"0 0 24 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5h15\"/><path d=\"M15.5 2.5l4 4-4 4\"/><path d=\"M20 15.5H5\"/><path d=\"M8.5 11.5l-4 4 4 4\"/></svg></button>\n      </div>\n    </div>\n    <input id=\"gs\" type=\"hidden\" value=\"110\">\n    <div class=\"field\">\n      <select id=\"baselayer\">\n        <option value=\"osm\">OpenStreetMap</option>\n        <option value=\"gsat\">Google Satellite</option>\n        <option value=\"oaci250\">Carte OACI 1/250 000 Paris (SIA)</option>\n        <option value=\"oaci500\">Carte OACI 1/500 000 (IGN / SIA)</option>\n        <option value=\"oaci1000\">Carte OACI 1/1 000 000 (France)</option>\n      </select>\n    </div>\n    <div class=\"ctl-brk\"></div><button class=\"btn ghost\" id=\"dispBtn\">Affichage ▾</button>\n    <button class=\"btn ghost\" id=\"poiBtn\">POI ▾</button>\n    <button class=\"btn ghost\" id=\"offBtn\" title=\"Télécharger la carte de la zone affichée pour l’utiliser sans réseau\">Hors-ligne ▾</button>\n    <button class=\"btn ghost\" id=\"logNavBtn\" style=\"display:none\">Log Nav</button>\n    <button class=\"btn ghost\" id=\"vfBtn\">Vol virtuel</button>\n    <div class=\"ctl-brk\"></div><button class=\"btn ghost\" id=\"vfCorridor\" title=\"Bande de sécurité autour de la trace : 1er clic ±2,5 NM · 2e clic ±5 NM · 3e clic masquer\">Bande sécurité</button>\n    <button class=\"btn ghost\" id=\"degBtn\" title=\"Dégagements à moins de 20 NM de la trace (piste ≥ 500 m) : anneau vert = terrain CAP, anneau orange = RST (déroutement urgence) — cap magnétique et distance depuis le milieu de la branche la plus proche\">Dégagements</button>\n    <button class=\"btn ghost\" id=\"favBtn\" title=\"Favoris perso : 1er clic afficher · 2e clic déplacer · 3e clic masquer\">★ FAV</button>\n  </div>\n</header>\n\n<main class=\"aside-collapsed\">\n  <div id=\"map\">\n    <svg width=\"0\" height=\"0\" style=\"position:absolute;pointer-events:none\" aria-hidden=\"true\">\n      <defs>\n        <pattern id=\"aspHR\" width=\"7\" height=\"7\" patternTransform=\"rotate(45)\" patternUnits=\"userSpaceOnUse\">\n          <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#C0392B\" stroke-width=\"1.4\"/>\n        </pattern>\n        <pattern id=\"aspHP\" width=\"6\" height=\"6\" patternTransform=\"rotate(45)\" patternUnits=\"userSpaceOnUse\">\n          <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#B00000\" stroke-width=\"2.2\"/>\n        </pattern>\n        <pattern id=\"aspHT\" width=\"7\" height=\"7\" patternTransform=\"rotate(45)\" patternUnits=\"userSpaceOnUse\">\n          <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#B07A3C\" stroke-width=\"1.6\"/>\n        </pattern>\n      </defs>\n    </svg>\n    <div class=\"maphint\" id=\"hint\"><span class=\"dot\"></span>Sélection Aller/Retour puis choisir aérodrome départ</div>\n    <div class=\"legend\" id=\"legend\">\n      <div class=\"lt\"><span>Espaces (SIA)</span><span class=\"tag\" style=\"background:#2E9E5B\">RÉEL</span></div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#C0392B\"></span>Classe A</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:rgba(58,91,170,.28);border-color:#1F3F8C\"></span>Classe B/C/D</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:rgba(143,192,236,.4);border-color:#2E5EA8\"></span>Classe E</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#1F3F8C;border-style:dashed\"></span>CTR</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#C0392B;border-style:dashed\"></span>R / P / danger</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#B07A3C;border-style:dashed\"></span>TRA</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#8E44AD\"></span>RMZ / TMZ</div>\n      <div class=\"li\"><span class=\"sw\" style=\"background:transparent;border-color:#1B8E3C;border-style:dashed\"></span>SIV</div>\n      <div id=\"aspNote\" style=\"margin-top:5px;font-size:9.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:5px\"></div>\n    </div>\n    <div class=\"toast\" id=\"toast\"></div>\n\n    <div class=\"vf-panel\" id=\"vfPanel\" hidden>\n      <div class=\"vf-drag\" id=\"vfDrag\"><span class=\"grip\"><svg viewBox='0 0 12 16' width='9' height='12' fill='currentColor' aria-hidden='true'><circle cx='3' cy='3' r='1.5'/><circle cx='9' cy='3' r='1.5'/><circle cx='3' cy='8' r='1.5'/><circle cx='9' cy='8' r='1.5'/><circle cx='3' cy='13' r='1.5'/><circle cx='9' cy='13' r='1.5'/></svg></span> Vol virtuel</div><button class=\"vf-close\" id=\"vfClose\" title=\"Fermer et désactiver le vol virtuel\"><svg viewBox='0 0 24 24' width='12' height='12' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' aria-hidden='true'><path d='M6 6 18 18M18 6 6 18'/></svg></button>\n      <div class=\"vf-line\">\n        <div class=\"vf-mode\" id=\"vfMode\">\n          <button class=\"vf-seg active\" data-vf=\"auto\">Auto</button>\n          <button class=\"vf-seg\" data-vf=\"manual\">Manuel</button>\n        </div>\n        <button class=\"btn small\" id=\"vfPlay\" title=\"Lecture / Pause\"><svg viewBox='0 0 24 24' width='13' height='13' fill='currentColor' aria-hidden='true'><path d='M8.2 5.1c0-.95 1.04-1.53 1.85-1.04l9.2 5.55a1.2 1.2 0 0 1 0 2.06l-9.2 5.55c-.81.49-1.85-.09-1.85-1.04V5.1Z'/></svg></button>\n        <button class=\"btn ghost small\" id=\"vfReset\" title=\"Recommencer\"><svg viewBox='0 0 24 24' width='13' height='13' fill='none' stroke='currentColor' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 5.5v5h5'/><path d='M4.2 10.5a8 8 0 1 1 .8 6'/></svg></button>\n        <span class=\"vf-spd\">×<input type=\"number\" id=\"vfSpeed\" value=\"25\" min=\"1\" max=\"60\" step=\"1\"></span>\n        <span class=\"vf-alt2\">\n          <button class=\"vf-alt-btn\" id=\"vfAltDn\" title=\"−500 ft\"><svg viewBox='0 0 24 24' width='11' height='11' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 9.5 12 15.5 18 9.5'/></svg></button>\n          <span class=\"vf-alt-val\" id=\"vfAltVal\">— ft</span>\n          <button class=\"vf-alt-btn\" id=\"vfAltUp\" title=\"+500 ft\"><svg viewBox='0 0 24 24' width='11' height='11' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 14.5 12 8.5 18 14.5'/></svg></button>\n          <button class=\"vf-alt-auto active\" id=\"vfAltAuto\" title=\"Profil auto altitude\">Auto</button>\n        </span>\n      </div>\n      <input type=\"range\" id=\"vfProgress\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\">\n      <div class=\"vf-readout\"><span id=\"vfDone\">0.0 NM</span> parcourus · <span id=\"vfToGo\">— NM</span> restants</div>\n    </div>\n\n    <div class=\"vf-cards\" id=\"vfCards\" hidden>\n      <div class=\"vf-card\"><h4>Zones survolées</h4><div id=\"vfCardZones\"></div></div>\n      <div class=\"vf-card\"><h4>Fréquences</h4><div id=\"vfCardFreq\"></div></div>\n      <div class=\"vf-card\"><h4>Aérodrome</h4><div id=\"vfCardArr\"></div></div>\n    </div>\n    <div class=\"aspstack\" id=\"aspStack\" hidden>\n      <div class=\"aspstack-h\"><span id=\"aspStackTitle\">Espaces aériens</span><button id=\"aspStackClose\" title=\"Fermer\">×</button></div>\n      <div class=\"aspstack-body\">\n        <div id=\"aspProfile\"></div>\n        <div id=\"aspList\"></div>\n        <div id=\"aspDet\" hidden></div>\n      </div>\n    </div>\n    <div class=\"disppanel\" id=\"dispPanel\" hidden>\n      <button class=\"pp-x\" id=\"dispX\" type=\"button\" title=\"Fermer\">✕</button>\n      <div class=\"pp-fl\" title=\"Plafond des espaces affichés : seuls ceux dont le plancher est en dessous paraissent. Par défaut FL115, plafond du VFR.\">FL<select id=\"aspFl\"><option value=\"25\">025</option><option value=\"45\">045</option><option value=\"65\">065</option><option value=\"85\">085</option><option value=\"95\">095</option><option value=\"115\" selected>115</option><option value=\"145\">145</option><option value=\"195\">195</option><option value=\"0\">tous</option></select></div>\n      <div class=\"pp-sub\" style=\"margin-top:0;border-top:0;padding-top:0\">Aérodromes &amp; repères</div>\n      <label><input id=\"showAero\" type=\"checkbox\" checked><span class=\"sq\" style=\"background:#20437E\"></span> Aérodromes</label>\n      <div class=\"pp-sub\">Espaces aériens</div>\n      <label><input id=\"catCtrl\" type=\"checkbox\"><span class=\"sq\" style=\"background:#1F3F8C\"></span> Contrôlés (TMA / CTR / CTA)</label>\n      <label><input id=\"catRestr\" type=\"checkbox\"><span class=\"sq\" style=\"background:#C0392B\"></span> Réglementées / dangereuses / interdites</label>\n      <label><input id=\"catTraffic\" type=\"checkbox\"><span class=\"sq\" style=\"background:#8E44AD\"></span> Gestion du trafic (TMZ / RMZ)</label>\n      <label><input id=\"catTra\" type=\"checkbox\"><span class=\"sq\" style=\"background:#B07A3C\"></span> Réservées temporairement (TRA)</label>\n      <label><input id=\"catSiv\" type=\"checkbox\"><span class=\"sq\" style=\"background:#1B8E3C\"></span> Secteurs d'information de vol (SIV)</label>\n      <label><input id=\"catVfrMax\" type=\"checkbox\"><span class=\"sq\" style=\"background:#C0392B\"></span> Altitude VFR max (base classe A) <span class=\"beta\">beta</span></label>\n      <label><input id=\"showAspLbl\" type=\"checkbox\"><span style=\"width:13px\"></span> Noms des espaces</label>\n      <div class=\"pp-sub\">Route</div>\n      <div class=\"disp-alt\"><span>Déclinaison mag. (E+ / O−)</span><input id=\"decl\" type=\"number\" value=\"2\" min=\"-30\" max=\"30\" step=\"0.5\"><span class=\"u\">°</span></div>\n      <label><input id=\"showLbl\" type=\"checkbox\" checked><span style=\"width:13px\"></span> Étiquettes de branche</label>\n      <label><input id=\"showArrows\" type=\"checkbox\"><span style=\"width:13px\"></span> Flèches de sens</label>\n    </div>\n    <div class=\"disppanel\" id=\"offPanel\" hidden>\n      <button class=\"pp-x\" id=\"offX\" type=\"button\" title=\"Fermer\">✕</button>\n      <div class=\"pp-head\">Carte hors-ligne</div>\n      <div style=\"font-size:11px;color:#475569;margin:-2px 0 8px;line-height:1.35\">Téléchargez le fond de la <b>zone affichée</b> pour voler <b>sans réseau</b>. À faire en wifi <b>avant</b> le vol. Fonds OSM et IGN uniquement.</div>\n      <div id=\"offInfo\" style=\"font-size:11px;color:#16213e;margin-bottom:8px\"></div>\n      <div id=\"offZoomWrap\" style=\"font-size:11px;color:#475569;margin-bottom:8px\">Zoom maxi hors-ligne <select id=\"offZoom\" style=\"background:#fff;color:#16213e;border:1px solid #cbd5e1;border-radius:6px;padding:2px 5px;font-size:12px\"></select> <span style=\"color:#94a3b8\">(plus = plus net, plus lourd)</span></div>\n      <button id=\"offDl\" type=\"button\" style=\"width:100%;background:#16213e;color:#fff;border:none;border-radius:8px;padding:9px;font:700 12.5px Poppins,sans-serif;cursor:pointer\">⬇ Télécharger cette zone</button>\n      <div id=\"offProg\" style=\"font-size:11px;color:#0ea5e9;margin-top:7px;min-height:14px\"></div>\n      <div id=\"offStore\" style=\"font-size:11px;color:#64748b;margin-top:7px\"></div>\n      <button id=\"offClear\" type=\"button\" style=\"width:100%;margin-top:7px;background:#fff;color:#b91c1c;border:1px solid #f0c2c2;border-radius:8px;padding:7px;font:700 12px Poppins,sans-serif;cursor:pointer\">Vider le cache hors-ligne</button>\n    </div>\n    <div class=\"poipanel\" id=\"poiPanel\" hidden>\n      <button class=\"pp-x\" id=\"poiX\" type=\"button\" title=\"Fermer\">✕</button>\n      <div class=\"pp-head\">Repères &amp; obstacles</div>\n      <label style=\"justify-content:space-between;gap:6px\">Afficher dès le zoom\n        <select id=\"poiZoomMin\" style=\"background:#16294d;color:#EAF1FB;border:1px solid #24406f;border-radius:6px;padding:2px 5px;font-size:12px\">\n          <option value=\"7\">7 (large)</option>\n          <option value=\"8\">8</option>\n          <option value=\"9\" selected>9</option>\n          <option value=\"10\">10</option>\n          <option value=\"11\">11 (proche)</option>\n        </select>\n      </label>\n      <label title=\"N'afficher que les repères à moins de 10 NM de part et d'autre de la trace (sauf VOR / balises)\"><span class=\"em\">🧭</span><input type=\"checkbox\" id=\"poiOnNav\"> POI sur la navigation</label>\n      <label><span class=\"em\">📡</span><input type=\"checkbox\" data-poi=\"nav\"> VOR / balises</label>\n      <label><span class=\"em\">🏰</span><input type=\"checkbox\" data-poi=\"chateau\"> Châteaux</label>\n      <label><span class=\"em\">🗿</span><input type=\"checkbox\" data-poi=\"monument\"> Monuments</label>\n      <label><span class=\"em\">🗼</span><input type=\"checkbox\" data-poi=\"tour\"> Tours</label>\n      <label><span class=\"em\">💧</span><input type=\"checkbox\" data-poi=\"lac\"> Lacs</label>\n      <label><span class=\"em\">🌀</span><input type=\"checkbox\" data-poi=\"eolienne\"> Éoliennes</label>\n      <label><span class=\"em\">🗼</span><input type=\"checkbox\" data-poi=\"pylone\"> Mâts / pylônes</label>\n      <label><span class=\"em\">🏭</span><input type=\"checkbox\" data-poi=\"centrale\"> Centrales</label>\n      <div class=\"pp-sub\">Repères VFR</div>\n      <label><span class=\"em\">🚰</span><input type=\"checkbox\" data-poi=\"chateau_eau\"> Châteaux d'eau</label>\n      <label><span class=\"em\">🌊</span><input type=\"checkbox\" data-poi=\"barrage\"> Barrages</label>\n      <label><span class=\"em\">🌉</span><input type=\"checkbox\" data-poi=\"pont\"> Ponts / viaducs</label>\n      <label><span class=\"em\">🌾</span><input type=\"checkbox\" data-poi=\"silo\"> Silos</label>\n      <div class=\"pp-sub\">Obstacles hauts</div>\n      <label><span class=\"em\">🏭</span><input type=\"checkbox\" data-poi=\"cheminee\"> Cheminées</label>\n      <label><span class=\"em\">☁️</span><input type=\"checkbox\" data-poi=\"refroidissement\"> Tours de refroidissement</label>\n      <label><span class=\"em\">💡</span><input type=\"checkbox\" data-poi=\"phare\"> Phares</label>\n      <div class=\"pp-sub\">Grands repères</div>\n      <label><span class=\"em\">🏟️</span><input type=\"checkbox\" data-poi=\"stade\"> Stades</label>\n      <label><span class=\"em\">🏎️</span><input type=\"checkbox\" data-poi=\"circuit\"> Circuits</label>\n      <label><span class=\"em\">⛏️</span><input type=\"checkbox\" data-poi=\"carriere\"> Carrières</label>\n      <label><span class=\"em\">☀️</span><input type=\"checkbox\" data-poi=\"solaire\"> Fermes solaires</label>\n      <div class=\"pp-sub\">Tourisme</div>\n      <label><span class=\"em\">⛪</span><input type=\"checkbox\" data-poi=\"cathedrale\"> Cathédrales / abbayes</label>\n      <label><span class=\"em\">🎡</span><input type=\"checkbox\" data-poi=\"parc\"> Parcs d'attractions</label>\n      <label><span class=\"em\">🔭</span><input type=\"checkbox\" data-poi=\"belvedere\"> Points de vue</label>\n      <button class=\"btn small\" id=\"poiLoad\" style=\"width:100%;margin-top:8px\">Charger ici</button>\n      <div class=\"pp-status\" id=\"poiStatus\"></div>\n      <div class=\"pp-note\">Balises VOR/NDB embarquées. Repères sol chargés depuis OpenStreetMap pour la zone affichée (zoom ≥ 10).</div>\n    </div>\n  </div>\n\n  <aside id=\"aside\">\n    <div class=\"aside-head\">\n      <div class=\"kicker\">Log de navigation</div>\n      <h2>Branches du trajet</h2>\n    </div>\n\n    <div class=\"totals3\">\n      <div class=\"trow\"><span class=\"tlab\" style=\"color:#1E9FE0\">Aller</span><span class=\"tval mono\" id=\"tA\">—</span></div>\n      <div class=\"trow\"><span class=\"tlab\" style=\"color:#1BA34B\">Retour</span><span class=\"tval mono\" id=\"tR\">—</span></div>\n      <div class=\"trow tot\"><span class=\"tlab\">Total A+R</span><span class=\"tval mono\" id=\"tT\">0.0 NM · 00:00</span></div>\n    </div>\n\n    <div class=\"log\" id=\"log\">\n      <div class=\"empty\" id=\"emptyState\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M9 20l-5.5 2 0-14 5.5-2m0 14l6-2m-6 2 0-14m6 12 5.5 2 0-14-5.5-2m0 14 0-14m0 0-6 2\"/></svg>\n        <h3>Aucune branche</h3>\n        <p>Cliquez sur la carte pour poser le départ,<br>puis vos points tournants, puis l'arrivée.</p>\n      </div>\n    </div>\n  </aside>\n  </aside>\n  <button id=\"asideToggle\" class=\"aside-toggle\" title=\"Masquer le panneau\">❯</button>\n</main>\n";
 /* Modal « Informations & mentions légales » : injecté statiquement pour être
    accessible depuis le bouton ⓘ du bandeau du log, avant toute ouverture de la carte */
 (function(){
   var host=document.createElement('div');
-  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte</b> — calage relevé par le projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) sur les planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.732</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
+  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte, et forme des NOTAM lue dans leur texte</b> — calage des planches et lecteur de NOTAM repris du projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) ; planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.734</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
   (document.body||document.documentElement).appendChild(host.firstElementChild);
   /* le nom du fichier de la 1/1 000 000 dit son edition : on le lit la ou il
      est vraiment (cartes.json), jamais en dur, sinon il mentirait un jour */
@@ -7525,7 +7561,15 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
 "LFYV":[[1,"ATT",[51.04,180.21,403.46,479.25],[0.00029489,0,0,0.000192173,0.65801,49.57754],"g"]]
 }};
 /* VAC_GEO:fin */
-/* ===== Cartes VAC géoréférencées — calage par la piste ===== */
+/* ===== Cartes VAC posées sur la carte ==================================
+   v.734 : L'ANCIENNE METHODE EST RETIREE. Poser une VAC se faisait a la
+   main — choisir la page, recadrer, toucher les deux seuils d'une piste —
+   et s'echangeait d'un appareil a l'autre par un « pack » exporte. Le
+   calage automatique (v.732, releve Loxodrome) la remplace : l'import, le
+   recadrage, le calage sur la piste et le pack sont supprimes.
+   Ce qui RESTE, pour ne rien casser : les cartes deja posees (a la main
+   comme automatiquement) se chargent, s'affichent, s'ajustent, se
+   suppriment et se synchronisent avec le compte comme avant. */
 (function(){
   var VKEY='lognav_vac_v1';
   var vacLayer=L.layerGroup().addTo(map);
@@ -7601,27 +7645,6 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
   };
   /* effacer ici doit effacer partout : le nuage a besoin de le savoir */
   window.__VAC_IDS=function(){ return vacs.map(function(v){ return v.id; }); };
-  /* --- pack VAC : fichier JSON transportable entre appareils (AirDrop, Fichiers…) --- */
-  function importPack(f){
-    var fr=new FileReader();
-    fr.onload=function(){
-      var pk=null; try{ pk=JSON.parse(String(fr.result||'')); }catch(e){}
-      if(!pk||pk.type!=='lognav-vac-pack'||!pk.vacs||!pk.vacs.length){ tt('Fichier pack VAC illisible.'); return; }
-      var n=0;
-      pk.vacs.forEach(function(m){
-        if(!m||!m.img||!m.corners) return;
-        /* une carte de même nom est remplacée (réimport après mise à jour AIRAC) */
-        vacs.filter(function(x){ return x.name===m.name; }).forEach(function(x){
-          if(adjId===x.id) stopAdjust(); if(x.ovl) vacLayer.removeLayer(x.ovl); idbDel('img:'+x.id); });
-        vacs=vacs.filter(function(x){ return x.name!==m.name; });
-        var v=Object.assign({},m); v.id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-        vacs.push(v); addOverlay(v); saveImg(v); n++;
-      });
-      persist(); if(n&&vacState===0) vacState=1; applyVacState();
-      tt(n?(n+' carte(s) VAC import\u00e9e(s).'):'Aucune carte valide dans ce pack.');
-    };
-    fr.readAsText(f);
-  }
   function find(id){ for(var i=0;i<vacs.length;i++) if(vacs[i].id===id) return vacs[i]; return null; }
 
   /* --- couche image pivotée (transform matrix à partir de 3 coins) --- */
@@ -7652,41 +7675,7 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
   });
   function addOverlay(v){ v.corners=norm4(v.corners); if(!v.orig||v.orig.length<4) v.orig=v.corners.map(function(p){return p.slice();}); v.ovl=new Rotated(v.img, v.corners, v.opacity, v.w, v.h); vacLayer.addLayer(v.ovl); }
 
-  /* --- géométrie : point à distance/relèvement --- */
-  function dest(lat,lon,brg,dist){ var R=6371000,br=brg*Math.PI/180,f1=lat*Math.PI/180,l1=lon*Math.PI/180,dR=dist/R;
-    var f2=Math.asin(Math.sin(f1)*Math.cos(dR)+Math.cos(f1)*Math.sin(dR)*Math.cos(br));
-    var l2=l1+Math.atan2(Math.sin(br)*Math.sin(dR)*Math.cos(f1),Math.cos(dR)-Math.sin(f1)*Math.sin(f2));
-    return [f2*180/Math.PI,l2*180/Math.PI]; }
-
-  /* --- calage : 2 clics image + piste connue -> 3 coins géographiques --- */
-  function computeCorners(aero, rwy, i1, i2, w, h){
-    var decl=parseFloat((document.getElementById('decl')||{}).value)||0;
-    var ids=String(rwy[0]).split('/'); var firstNum=parseInt(ids[0],10)||0; var mag=+rwy[1];
-    var diff=((mag-firstNum*10+540)%360)-180; var magAB=(Math.abs(diff)<90)?mag:((mag+180)%360);
-    var trueAB=magAB+decl, half=(+rwy[2])/2;
-    var tA=dest(aero[2],aero[3],trueAB+180,half);   /* seuil 1er identifiant */
-    var tB=dest(aero[2],aero[3],trueAB,half);        /* seuil 2e identifiant */
-    var Z=20; var Q1=map.project(L.latLng(tA[0],tA[1]),Z), Q2=map.project(L.latLng(tB[0],tB[1]),Z);
-    var dix=i2.x-i1.x, diy=i2.y-i1.y, dqx=Q2.x-Q1.x, dqy=Q2.y-Q1.y;
-    var s=Math.hypot(dqx,dqy)/(Math.hypot(dix,diy)||1);
-    var ang=Math.atan2(dqy,dqx)-Math.atan2(diy,dix); var cs=Math.cos(ang)*s, sn=Math.sin(ang)*s;
-    function px(x,y){ var dx=x-i1.x, dy=y-i1.y; return map.unproject(L.point(Q1.x+dx*cs-dy*sn, Q1.y+dx*sn+dy*cs),Z); }
-    var TL=px(0,0), TR=px(w,0), BR=px(w,h), BL=px(0,h);
-    return [[TL.lat,TL.lng],[TR.lat,TR.lng],[BR.lat,BR.lng],[BL.lat,BL.lng]];
-  }
-
-  /* --- import image --- */
-  function openImport(){ var inp=document.createElement('input'); inp.type='file'; inp.accept='image/*,application/pdf,.json,application/json';
-    inp.onchange=function(){ var f=inp.files&&inp.files[0]; if(!f) return;
-      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name||'')){ openPdfPick(f); return; }
-      if(f.type==='application/json'||/\.json$/i.test(f.name||'')){ importPack(f); return; }
-      var fr=new FileReader();
-      fr.onload=function(){ var im=new Image(); im.onload=function(){ var MAX=2200,w=im.naturalWidth,h=im.naturalHeight,url=fr.result;
-        if(w>MAX){ var sc=MAX/w, cw=Math.round(w*sc), ch=Math.round(h*sc); var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; cv.getContext('2d').drawImage(im,0,0,cw,ch); url=cv.toDataURL('image/webp',0.85); if(url.indexOf('data:image/webp')!==0) url=cv.toDataURL('image/jpeg',0.9); w=cw; h=ch; }
-        openCalib(url,w,h); }; im.src=fr.result; }; fr.readAsDataURL(f); };
-    inp.click(); }
-
-  /* --- PDF SIA : choisir la page approche puis la recadrer --- */
+  /* --- lecteur PDF (pdf.js) : le calage automatique s'en sert --- */
   function vacLoadScript(u){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=u; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
   function ensurePdfJs(cb){
     if(window.pdfjsLib){ cb(true); return; }
@@ -7694,59 +7683,6 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
       try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }catch(e){}
       cb(!!window.pdfjsLib);
     }).catch(function(){ cb(false); });
-  }
-  function openPdfPick(f){
-    tt('Ouverture du PDF…');
-    ensurePdfJs(function(ok){
-      if(!ok){ tt('Lecture PDF impossible : connexion internet requise la première fois.'); return; }
-      var fr=new FileReader();
-      fr.onload=function(){
-        window.pdfjsLib.getDocument({data:new Uint8Array(fr.result)}).promise.then(function(doc){
-          buildPdfPageChooser(doc);
-        }).catch(function(e){ tt('PDF illisible : '+((e&&e.message)||e)); });
-      };
-      fr.readAsArrayBuffer(f);
-    });
-  }
-  function buildPdfPageChooser(doc){
-    var ov=document.createElement('div'); ov.className='vac-ov'; var card=document.createElement('div'); card.className='vac-card'; ov.appendChild(card);
-    card.innerHTML='<div style="font:800 16px Poppins,sans-serif;color:#16213e;margin-bottom:4px">Choisir la page</div>'
-      +'<div style="font:500 12px Poppins,sans-serif;color:#475569;margin-bottom:10px">Touchez la page contenant la carte d\u2019approche \xe0 vue \u2014 vous pourrez ensuite la recadrer.</div>'
-      +'<div id="vacPages" style="display:flex;flex-wrap:wrap;gap:10px;max-height:min(60vh,520px);overflow:auto;justify-content:center"></div>'
-      +'<div style="display:flex;gap:8px;margin-top:12px"><button class="vac-btn sec" id="vacPdfCancel" style="flex:1">Annuler</button></div>';
-    document.body.appendChild(ov);
-    ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove(); });
-    card.querySelector('#vacPdfCancel').onclick=function(){ ov.remove(); };
-    var host=card.querySelector('#vacPages');
-    var n=Math.min(doc.numPages,20);
-    (function render(i){
-      if(i>n) return;
-      doc.getPage(i).then(function(pg){
-        var vp=pg.getViewport({scale:1}); var sc=150/vp.width; var v2=pg.getViewport({scale:sc});
-        var cv=document.createElement('canvas'); cv.width=Math.round(v2.width); cv.height=Math.round(v2.height);
-        pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise.then(function(){
-          var w=document.createElement('div');
-          var bt=document.createElement('button'); bt.type='button'; bt.className='vac-pgbtn';
-          bt.style.cssText='border:2px solid #cbd5e1;border-radius:8px;padding:3px;background:#fff;cursor:pointer;display:block';
-          bt.appendChild(cv);
-          var lb=document.createElement('div'); lb.textContent='p.'+i;
-          lb.style.cssText='font:600 11px Poppins,sans-serif;color:#475569;text-align:center;margin-top:2px';
-          w.appendChild(bt); w.appendChild(lb); host.appendChild(w);
-          bt.onclick=function(){ renderPdfPageFull(doc,i,function(url,W,H){ ov.remove(); openCrop(url,W,H); }); };
-          render(i+1);
-        });
-      });
-    })(1);
-  }
-  function renderPdfPageFull(doc,i,cb){
-    tt('Préparation de la page…');
-    doc.getPage(i).then(function(pg){
-      var vp=pg.getViewport({scale:1}); var sc=Math.min(3,2200/vp.width); var v2=pg.getViewport({scale:sc});
-      var cv=document.createElement('canvas'); cv.width=Math.round(v2.width); cv.height=Math.round(v2.height);
-      pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise.then(function(){
-        cb(cv.toDataURL('image/jpeg',0.9),cv.width,cv.height);
-      });
-    });
   }
   /* ===== v.732 : CALAGE AUTOMATIQUE DES CARTES VAC ======================
      Jusqu'ici, poser une VAC sur la carte demandait quatre gestes : choisir
@@ -7840,7 +7776,7 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
     opts=opts||{};
     code=String(code||'').trim().toUpperCase();
     var rows=geoLignes(code);
-    if(!rows||!rows.length) return Promise.resolve({ok:false,code:code,motif:'pas de calage relevé pour '+code+' — importez la planche et calez-la sur la piste'});
+    if(!rows||!rows.length) return Promise.resolve({ok:false,code:code,motif:'pas de calage relevé pour '+code+' — la planche reste consultable avec « Voir »'});
     var et=geoEtat(); if(!et.ok) return Promise.resolve({ok:false,code:code,motif:et.motif});
     if(geoEnCours[code]) return geoEnCours[code];
     var aero=null; for(var i=0;i<AERO.length;i++) if(AERO[i][0]===code){ aero=AERO[i]; break; }
@@ -7893,127 +7829,6 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
   }
   window.__VAC_GEO_A=function(code){ return !!geoLignes(code); };
   window.__VAC_POSE_AUTO=function(code){ return poseAuto(code).then(function(r){ tt(geoPhrase(r)); return r; }); };
-
-  function openCrop(url,W,H){
-    var ov=document.createElement('div'); ov.className='vac-ov'; var card=document.createElement('div'); card.className='vac-card'; ov.appendChild(card);
-    var disp=Math.min(1,Math.min(560,window.innerWidth-70)/W);
-    var maxH=Math.min(520,window.innerHeight-230); if(H*disp>maxH) disp=maxH/H;
-    var dw=Math.round(W*disp), dh=Math.round(H*disp);
-    card.innerHTML='<div style="font:800 16px Poppins,sans-serif;color:#16213e;margin-bottom:4px">Recadrer la partie approche</div>'
-      +'<div style="font:500 12px Poppins,sans-serif;color:#475569;margin-bottom:8px">Déplacez le cadre rouge et ses coins pour ne garder que la carte d\u2019approche.</div>'
-      +'<div id="vacCropW" style="position:relative;width:'+dw+'px;height:'+dh+'px;touch-action:none;overflow:hidden;border-radius:6px">'
-      +'<img src="'+url+'" draggable="false" style="width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none">'
-      +'<div id="vacCropR" style="position:absolute;border:2px solid #e94560;box-shadow:0 0 0 2000px rgba(22,33,62,.45);box-sizing:border-box;cursor:move;touch-action:none"></div></div>'
-      +'<div style="display:flex;gap:8px;margin-top:12px"><button class="vac-btn" id="vacCropOk">Valider le recadrage</button><button class="vac-btn sec" id="vacCropCancel">Annuler</button></div>';
-    document.body.appendChild(ov);
-    ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove(); });
-    card.querySelector('#vacCropCancel').onclick=function(){ ov.remove(); };
-    var wdiv=card.querySelector('#vacCropW'), rct=card.querySelector('#vacCropR');
-    var geo={x:Math.round(dw*.06),y:Math.round(dh*.06),w:Math.round(dw*.88),h:Math.round(dh*.88)};
-    var hs=[];
-    [[0,0],[1,0],[1,1],[0,1]].forEach(function(q){
-      var h=document.createElement('div');
-      h.style.cssText='position:absolute;width:18px;height:18px;background:#e94560;border:2px solid #fff;border-radius:5px;box-sizing:border-box;margin:-10px;cursor:pointer;touch-action:none;z-index:2';
-      wdiv.appendChild(h); hs.push({el:h,q:q});
-    });
-    function apply(){ rct.style.left=geo.x+'px'; rct.style.top=geo.y+'px'; rct.style.width=geo.w+'px'; rct.style.height=geo.h+'px';
-      hs.forEach(function(o){ o.el.style.left=(geo.x+o.q[0]*geo.w)+'px'; o.el.style.top=(geo.y+o.q[1]*geo.h)+'px'; }); }
-    function drag(el,cb2){ el.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation();
-      try{ el.setPointerCapture(e.pointerId); }catch(er){}
-      var sx=e.clientX,sy=e.clientY,g0={x:geo.x,y:geo.y,w:geo.w,h:geo.h};
-      var mv=function(ev){ cb2(g0,ev.clientX-sx,ev.clientY-sy); apply(); };
-      var up=function(){ el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up); };
-      el.addEventListener('pointermove',mv); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); }); }
-    drag(rct,function(g0,dx,dy){ geo.x=Math.max(0,Math.min(dw-g0.w,g0.x+dx)); geo.y=Math.max(0,Math.min(dh-g0.h,g0.y+dy)); });
-    hs.forEach(function(o){ drag(o.el,function(g0,dx,dy){
-      var x2=g0.x+g0.w, y2=g0.y+g0.h;
-      if(o.q[0]){ geo.w=Math.max(30,Math.min(dw-g0.x,g0.w+dx)); } else { var nx=Math.max(0,Math.min(x2-30,g0.x+dx)); geo.w=x2-nx; geo.x=nx; }
-      if(o.q[1]){ geo.h=Math.max(30,Math.min(dh-g0.y,g0.h+dy)); } else { var ny=Math.max(0,Math.min(y2-30,g0.y+dy)); geo.h=y2-ny; geo.y=ny; }
-    }); });
-    apply();
-    card.querySelector('#vacCropOk').onclick=function(){
-      var sx=Math.round(geo.x/disp), sy=Math.round(geo.y/disp), sw2=Math.round(geo.w/disp), sh2=Math.round(geo.h/disp);
-      sw2=Math.min(sw2,W-sx); sh2=Math.min(sh2,H-sy);
-      var im=new Image();
-      im.onload=function(){ var cv=document.createElement('canvas'); cv.width=sw2; cv.height=sh2;
-        cv.getContext('2d').drawImage(im,sx,sy,sw2,sh2,0,0,sw2,sh2);
-        ov.remove(); openCalib(cv.toDataURL('image/jpeg',0.9),sw2,sh2); };
-      im.src=url;
-    };
-  }
-
-  /* --- fenêtre de calage --- */
-  function openCalib(url,W,H){
-    var ov=document.createElement('div'); ov.className='vac-ov'; var card=document.createElement('div'); card.className='vac-card'; ov.appendChild(card);
-    var disp=Math.min(1,560/W), dw=Math.round(W*disp), dh=Math.round(H*disp);
-    card.innerHTML='<div style="font:800 16px Poppins,sans-serif;color:#16213e;margin-bottom:10px">Caler une carte VAC</div>'
-      +'<div style="display:flex;gap:16px;flex-wrap:wrap">'
-      +'<div style="width:'+dw+'px;max-width:100%">'
-      +'<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">'
-      +'<button type="button" class="vac-btn sec" id="vacZm" style="padding:3px 12px;font-size:15px;line-height:1">\u2212</button>'
-      +'<button type="button" class="vac-btn sec" id="vacZp" style="padding:3px 12px;font-size:15px;line-height:1">+</button>'
-      +'<span id="vacZv" style="font:600 11px Poppins,sans-serif;color:#475569">\u00d71</span>'
-      +'<span style="font:600 10.5px Poppins,sans-serif;color:#94a3b8;margin-left:auto">zoomez pour viser les seuils</span></div>'
-      +'<div id="vacSC" style="width:100%;max-height:min(58vh,560px);overflow:auto;-webkit-overflow-scrolling:touch;border-radius:6px">'
-      +'<div class="vac-imgwrap" id="vacIW" style="width:'+dw+'px"><img id="vacImgEl" src="'+url+'" draggable="false" style="width:'+dw+'px;height:'+dh+'px;display:block"></div>'
-      +'</div></div>'
-      +'<div style="flex:1;min-width:230px">'
-      +'<label style="font:600 12px Poppins,sans-serif;color:#475569">Aérodrome (code OACI)</label>'
-      +'<input id="vacAero" placeholder="ex. LFPN" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:3px 0 8px;text-transform:uppercase;font:14px Poppins,sans-serif">'
-      +'<label style="font:600 12px Poppins,sans-serif;color:#475569">Piste de référence</label>'
-      +'<select id="vacRwy" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:3px 0 8px;font:14px Poppins,sans-serif"></select>'
-      +'<div id="vacStep" style="font:600 12px Poppins,sans-serif;color:#e94560;min-height:34px;margin:4px 0 6px"></div>'
-      +'<label style="font:600 12px Poppins,sans-serif;color:#475569">Opacité <span id="vacOpV">70%</span></label>'
-      +'<input id="vacOp" type="range" min="20" max="100" value="70" style="width:100%">'
-      +'<div style="display:flex;gap:8px;margin-top:12px"><button class="vac-btn" id="vacPlace" disabled style="opacity:.5">Placer sur la carte</button><button class="vac-btn sec" id="vacCancel">Annuler</button></div>'
-      +'</div></div>';
-    document.body.appendChild(ov);
-    var iw=card.querySelector('#vacIW'), clicks=[], aeroSel=null, rwySel=null, zf=1;
-    /* zoom : centre conservé, pastilles repositionnées, clics convertis avec le facteur */
-    function setZoom(nz){ var sc=card.querySelector('#vacSC');
-      nz=Math.max(1,Math.min(5,nz)); if(Math.abs(nz-zf)<0.01) return;
-      var r=sc.getBoundingClientRect();
-      var cx=r.width/2+sc.scrollLeft, cy=r.height/2+sc.scrollTop, ratio=nz/zf; zf=nz;
-      iw.style.width=(dw*zf)+'px';
-      var im=card.querySelector('#vacImgEl'); im.style.width=(dw*zf)+'px'; im.style.height=(dh*zf)+'px';
-      sc.scrollLeft=cx*ratio-r.width/2; sc.scrollTop=cy*ratio-r.height/2;
-      card.querySelector('#vacZv').textContent='\u00d7'+(Math.round(zf*10)/10);
-      dots(); }
-    card.querySelector('#vacZp').onclick=function(){ setZoom(zf*1.6); };
-    card.querySelector('#vacZm').onclick=function(){ setZoom(zf/1.6); };
-    function idents(){ return rwySel?String(rwySel[0]).split('/'):['A','B']; }
-    function step(){ var s=card.querySelector('#vacStep'), id=idents();
-      if(!rwySel){ s.textContent='Saisissez le code OACI puis choisissez la piste.'; return; }
-      if(clicks.length===0) s.innerHTML='Cliquez sur l’image le seuil <b>'+id[0]+'</b>.';
-      else if(clicks.length===1) s.innerHTML='Cliquez maintenant le seuil <b>'+id[1]+'</b>.';
-      else s.innerHTML='✓ Piste '+id[0]+'/'+id[1]+' repérée. Cliquez « Placer ».'; }
-    function dots(){ Array.prototype.forEach.call(iw.querySelectorAll('.vac-dot'),function(d){d.remove();});
-      clicks.forEach(function(c,i){ var d=document.createElement('div'); d.className='vac-dot'; d.style.left=(c.x*disp*zf)+'px'; d.style.top=(c.y*disp*zf)+'px'; d.textContent=i+1; iw.appendChild(d); }); }
-    function placeBtn(){ var pb=card.querySelector('#vacPlace'), ok=clicks.length===2&&rwySel; pb.disabled=!ok; pb.style.opacity=ok?'1':'.5'; }
-    iw.addEventListener('click',function(e){ if(e.target.classList.contains('vac-dot'))return; if(!rwySel){ tt('Choisissez d’abord la piste'); return; }
-      if(clicks.length>=2) clicks=[]; var r=iw.getBoundingClientRect();
-      var x=(e.clientX-r.left)/(disp*zf), y=(e.clientY-r.top)/(disp*zf);
-      clicks.push({x:x,y:y}); dots(); step(); placeBtn(); });
-    function setAero(code){ aeroSel=null; rwySel=null; var sel=card.querySelector('#vacRwy'); sel.innerHTML='';
-      var a=null; for(var i=0;i<AERO.length;i++){ if(AERO[i][0]===code){ a=AERO[i]; break; } }
-      if(a&&a[5]&&a[5].length){ aeroSel=a; a[5].forEach(function(rw,i){ var o=document.createElement('option'); o.value=i; o.textContent='Piste '+rw[0]+' · '+rw[2]+' m'; sel.appendChild(o); }); rwySel=a[5][0]; }
-      else { var o=document.createElement('option'); o.textContent=a?'(pas de piste connue)':'(aérodrome inconnu)'; sel.appendChild(o); }
-      clicks=[]; dots(); step(); placeBtn(); }
-    card.querySelector('#vacAero').addEventListener('input',function(e){ setAero(e.target.value.trim().toUpperCase()); });
-    card.querySelector('#vacRwy').addEventListener('change',function(e){ if(aeroSel) rwySel=aeroSel[5][+e.target.value]; clicks=[]; dots(); step(); placeBtn(); });
-    card.querySelector('#vacOp').addEventListener('input',function(e){ card.querySelector('#vacOpV').textContent=e.target.value+'%'; });
-    card.querySelector('#vacCancel').addEventListener('click',function(){ ov.remove(); });
-    ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove(); });
-    card.querySelector('#vacPlace').addEventListener('click',function(){ if(clicks.length!==2||!aeroSel||!rwySel) return;
-      var corners=computeCorners(aeroSel,rwySel,{x:clicks[0].x,y:clicks[0].y},{x:clicks[1].x,y:clicks[1].y},W,H);
-      var op=(+card.querySelector('#vacOp').value)/100;
-      var v={id:'v'+(vacs.length+1)+'_'+W+'x'+H,aero:aeroSel[0],name:aeroSel[0]+' · '+rwySel[0],corners:corners,orig:corners.map(function(p){return p.slice();}),w:W,h:H,img:url,opacity:op};
-      vacs.push(v); addOverlay(v); saveImg(v); persist(); ov.remove();
-      try{ map.fitBounds(L.latLngBounds(corners.map(function(c){return L.latLng(c[0],c[1]);})).pad(0.25)); }catch(e){}
-      renderPanel(); tt('VAC '+v.name+' superposée'); });
-    try{ var dep=(routes.aller&&routes.aller[0]&&routes.aller[0].name||'').toUpperCase(); if(dep){ var ai=card.querySelector('#vacAero'); ai.value=dep; setAero(dep); } }catch(e){}
-    step();
-  }
 
   /* --- ajustement fin : poignées de coins, de côtés, de rotation + déplacement --- */
   var handles=[];
@@ -8091,16 +7906,13 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
       html+='<div style="font:600 11.5px Poppins,sans-serif;color:#b45309">Calage automatique indisponible : '+ge.motif+'.</div>';
     }
     html+='</div>';
-    if(!vacs.length) html+='<div style="font:400 12px Poppins,sans-serif;color:#94a3b8;margin-bottom:8px">Aucune carte posée. Sinon, importez une VAC (PDF SIA ou image) : choisissez la page approche, recadrez, puis calez-la sur une piste.</div>';
+    if(!vacs.length) html+='<div style="font:400 12px Poppins,sans-serif;color:#94a3b8;margin-bottom:8px">Aucune carte posée.</div>';
     vacs.forEach(function(v){ html+='<div class="vac-row"><div style="flex:1;min-width:0"><div style="font:700 12px Poppins,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v.name+'</div>'
       +'<input type="range" min="15" max="100" value="'+Math.round(v.opacity*100)+'" data-op="'+v.id+'" style="width:100%"></div>'
       +'<button class="vac-btn sec" data-adj="'+v.id+'" style="padding:5px 8px;font-size:11px;'+(adjId===v.id?'background:#e94560;color:#fff':'')+'">Ajuster</button>'
       +'<button class="vac-btn sec" data-reset="'+v.id+'" title="Revenir à l’original importé" style="padding:5px 8px;font-size:13px">↺</button>'
       +'<button class="vac-btn sec" data-del="'+v.id+'" style="padding:5px 8px;font-size:11px;color:#b91c1c;border-color:#f0c2c2">✕</button></div>'; });
-    html+='<button class="vac-btn" id="vacImp" style="width:100%;margin-top:6px">+ Importer une VAC (PDF, image ou pack)</button>';
-    if(vacs.length) html+='<button class="vac-btn sec" id="vacExp" style="width:100%;margin-top:6px">Exporter mes VAC (pack)</button>';
     panel.innerHTML=html;
-    panel.querySelector('#vacImp').onclick=function(){ openImport(); };
     var ga=panel.querySelector('#vacAutoGo'), gi=panel.querySelector('#vacAutoAd'), gvb=panel.querySelector('#vacAutoVol');
     function geoOccupe(on){ [ga,gvb].forEach(function(b){ if(b){ b.disabled=on; b.style.opacity=on?'.55':''; } }); }
     if(ga&&gi){
@@ -8117,13 +7929,6 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
         tt(ok.length+' terrain(s) posé(s)'+(ok.length?' : '+ok.map(function(r){ return r.code; }).join(', '):'')
           +(ko.length?' · échec '+ko.map(function(r){ return r.code+' ('+r.motif+')'; }).join(' ; '):'')
           +'. Vérifiez qu’elles tombent juste.'); }); };
-    var xb=panel.querySelector('#vacExp');
-    if(xb) xb.onclick=function(){
-      var pack={type:'lognav-vac-pack',version:1,vacs:vacs.map(function(v){ var m=metaOf(v); m.img=v.img; return m; })};
-      try{ (window.__dlFile)('vac_pack_lognav.json', JSON.stringify(pack), 'application/json');
-        tt(vacs.length+' carte(s) export\u00e9e(s) \u2014 partagez le fichier vers l\u2019autre appareil.'); }
-      catch(e){ tt('Export impossible : '+e); }
-    };
     Array.prototype.forEach.call(panel.querySelectorAll('[data-op]'),function(r){ r.oninput=function(){ var v=find(r.getAttribute('data-op')); if(v){ v.opacity=(+r.value)/100; if(v.ovl)v.ovl.setOpacity(v.opacity); persist(); } }; });
     Array.prototype.forEach.call(panel.querySelectorAll('[data-del]'),function(b){ b.onclick=function(){ var id=b.getAttribute('data-del'); if(adjId===id) stopAdjust(); var v=find(id); if(v&&v.ovl) vacLayer.removeLayer(v.ovl); vacs=vacs.filter(function(x){return x.id!==id;}); idbDel('img:'+id); persist(); renderPanel(); }; });
     Array.prototype.forEach.call(panel.querySelectorAll('[data-adj]'),function(b){ b.onclick=function(){ toggleAdjust(b.getAttribute('data-adj')); }; });
@@ -8132,7 +7937,7 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
 
   /* --- bouton dans la barre --- */
   var vb=document.createElement('button'); vb.className='btn ghost'; vb.id='vacBtn'; vb.textContent='VAC Off';
-  vb.title='Cartes VAC : Off (masquées) → On (affichées, y compris en enregistrement) → Réglage (menu d’import/calage)';
+  vb.title='Cartes VAC : Off (masquées) → On (affichées, y compris en enregistrement) → Réglage (poser une VAC, régler les cartes posées)';
   var deg=document.getElementById('degBtn'); if(deg&&deg.parentNode) deg.parentNode.insertBefore(vb, deg.nextSibling); else { var h=document.querySelector('#trace-host .hdr-row1'); if(h) h.appendChild(vb); }
   var vacState=1; /* 0 Off · 1 On · 2 Réglage */
   /* Le corps du document porte un zoom CSS global (taille de l'interface).
@@ -8900,6 +8705,7 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
    +'padding:0 4px;border-radius:9px;background:#7C3AED;color:#fff;font:800 10px Poppins,sans-serif;'
    +'border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}'
    +'.ntm-badge.vide{background:#8fa6bd}'
+   +'.ntm-pop .ntm-forme{margin-top:4px;font:600 10.5px Poppins,sans-serif;color:#64748b}'
    +'.ntm-pop{font:600 11px Poppins,sans-serif;color:#16213e;'
    +'width:min(86vw,520px);max-height:min(66vh,520px);overflow:auto;'
    +'column-width:230px;column-gap:16px}'
@@ -10136,6 +9942,84 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
     +(n.enSecours?'<span class="ntm-et a" title="Ce NOTAM n’est pas traduit '
       +'par le SIA : son texte reste en anglais.">non traduit</span>':'')
     +'<br>'+ntmEsc(n.texte)+'</div>'; }
+  /* ===== v.733 : LA FORME ECRITE DANS LE TEXTE DU NOTAM =================
+     La ligne Q ne donne qu'un centre et un rayon arrondi au mille : un
+     cercle de 5 NM pour une grue, un cercle de FIR entier (999 NM, donc
+     jamais dessine) pour une zone reglementee temporaire dont le texte
+     donne pourtant les sommets un par un. Le texte, lui, dit souvent tout :
+     « LATERAL LIMITS / LIMITES LATERALES » suivies des sommets, « PSN » d'un
+     obstacle, « RADIUS / RAYON » autour d'une position, arcs, « RDL 031/5.4NM
+     ARP LFxx »...
+     On le lit avec le lecteur de Loxodrome (licence MIT, bloc LOXO_NOTAM),
+     sur le texte ORIGINAL (anglais) : la traduction francaise de SOFIA ne
+     garantit pas la forme des coordonnees.
+     Ce qui est lu remplace le cercle de la ligne Q ; ce qui ne l'est pas
+     garde son cercle, comme avant. Une forme invraisemblable — hors d'Europe
+     de l'Ouest, demesuree, ou loin du centre de sa propre ligne Q — est
+     ecartee : un NOTAM mal place est pire qu'un cercle approximatif. */
+  var ntmGeoMemo={}, ntmAeroIdx=null;
+  function ntmAeroPos(code){
+    if(!ntmAeroIdx){ ntmAeroIdx={}; try{ for(var i=0;i<AERO.length;i++) ntmAeroIdx[AERO[i][0]]=[AERO[i][2],AERO[i][3]]; }catch(e){} }
+    return ntmAeroIdx[String(code||'').toUpperCase()]||null;
+  }
+  function ntmDistM(a,b,c,d){ var k=Math.PI/180, x=(d-b)*k*Math.cos((a+c)/2*k), y=(c-a)*k; return Math.sqrt(x*x+y*y)*6371000; }
+  function ntmGeoPlausible(n,f){
+    var pts=f.t==='zone'?f.ring:[[f.lat,f.lon]];
+    var la0=90,la1=-90,lo0=180,lo1=-180,cl=0,co=0;
+    for(var i=0;i<pts.length;i++){ var a=pts[i][0], o=pts[i][1];
+      if(!isFinite(a)||!isFinite(o)||a<35||a>60||o<-15||o>20) return false;
+      la0=Math.min(la0,a); la1=Math.max(la1,a); lo0=Math.min(lo0,o); lo1=Math.max(lo1,o); cl+=a; co+=o; }
+    if(la1-la0>8||lo1-lo0>12) return false;
+    if(f.t==='cercle'&&!(f.m>0&&f.m<=100*1852)) return false;
+    /* pres de sa propre ligne Q, quand celle-ci dit quelque chose */
+    if(isFinite(n.lat)&&isFinite(n.lon)&&n.rayon>0&&n.rayon<999){
+      if(ntmDistM(n.lat,n.lon,cl/pts.length,co/pts.length)>n.rayon*1852+60000) return false; }
+    return true;
+  }
+  function ntmGeo(n){
+    var LN=window.LoxoNotam; if(!LN||typeof LN.parseNotams!=='function') return null;
+    var txt=String(n.texteEn||n.texte||'');
+    if(!/\d{4}|\bRDL\b/i.test(txt)) return null;   /* ni coordonnees ni radial : rien a lire */
+    var cle=String(n.serie||'')+'|'+txt;
+    if(Object.prototype.hasOwnProperty.call(ntmGeoMemo,cle)) return ntmGeoMemo[cle];
+    var formes=null;
+    try{
+      var id=/^[A-Z]\d{1,5}\/\d{2}$/.test(String(n.serie||''))?n.serie:'X0001/26';
+      var ad=String(n.ad||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)||'LFFF';
+      var res=LN.parseNotams(id+' NOTAMN\nA) '+ad+'\nE) '+txt,
+        {lookupAirport:function(c){ var q=ntmAeroPos(c); return q?{lat:q[0],lon:q[1]}:null; }});
+      var l=[];
+      (res||[]).forEach(function(e){
+        if(e.isPolygon){
+          var ring=(e.coordinates||[]).map(function(c){ return [c.lat,c.lon]; });
+          if(ring.length>=3) l.push({t:'zone',ring:ring});
+          return;
+        }
+        var ronds=[]; try{ ronds=(LN.notamShapes(e)||[]).filter(function(x){ return x.kind==='circle'; }); }catch(e2){}
+        ronds.forEach(function(x){ l.push({t:'cercle',lat:x.lat,lon:x.lon,m:x.radiusM}); });
+        (e.coordinates||[]).forEach(function(c){
+          if(c.type==='qualifierLine') return;
+          if(c.radius!=null&&c.radiusUnit) return;     /* deja un cercle */
+          l.push({t:'point',lat:c.lat,lon:c.lon});
+        });
+      });
+      l=l.filter(function(f){ return ntmGeoPlausible(n,f); });
+      if(l.length) formes=l;
+    }catch(e){ formes=null; }
+    ntmGeoMemo[cle]=formes;
+    return formes;
+  }
+  window.__NTM_GEO=ntmGeo;             /* banc */
+  /* banc : dessine une liste donnee, comme le ferait une charge, et rend ce
+     qui est pose sur la carte. N'est appele par rien dans l'application. */
+  window.__NTM_DESSINE_ESSAI=function(liste){
+    notamOn=true; notamData={notams:liste||[],sel:{codes:[],idx:{},roles:{}},sups:{}};
+    ntmDraw();
+    var c={zone:0,cercle:0,point:0,autre:0};
+    notamGroup.getLayers().forEach(function(l){
+      if(l instanceof L.Polygon) c.zone++; else if(l instanceof L.Circle) c.cercle++;
+      else if(l instanceof L.CircleMarker) c.point++; else c.autre++; });
+    c.masques=ntmCarteMasques; return c; };
   var ntmCarteMasques=0;
   function ntmDraw(){ notamGroup.clearLayers(); ntmMarkers={};
     ntmCarteMasques=0;
@@ -10145,7 +10029,8 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
       if(ntmFin(n)&&!n.estimee&&ntmFin(n)<maintenant) return;         /* expiré */
       if(n.debut&&n.debut>ntmRefEpoq()+NTM_FEN_H*3600) return; /* au-dela de la fenetre */
       (parAd[n.ad]=parAd[n.ad]||[]).push(n);
-      if(isFinite(n.lat)&&isFinite(n.lon)&&Math.abs(n.lat)<=90&&Math.abs(n.lon)<=180&&n.rayon>0&&n.rayon<=30){
+      var geo=ntmGeo(n);
+      if(geo||(isFinite(n.lat)&&isFinite(n.lon)&&Math.abs(n.lat)<=90&&Math.abs(n.lon)<=180&&n.rayon>0&&n.rayon<=30)){
         /* TROIS CAS, DEUX COULEURS.
            · NOTAM de terrain      -> violet, comme toujours ;
            · NOTAM de FIR ACTIVÉ   -> ROUGE : c'est lui qui contraint le vol,
@@ -10156,6 +10041,20 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
         var estFir=!!n.fir_seul, actif=estFir&&ntmFirContraint(n);
         if(estFir&&!actif&&ntmCarteActifs){ ntmCarteMasques++; return; }
         var col=actif?'#DC2626':'#7C3AED';
+        if(geo){
+          var pop='<div class="ntm-pop"><b>'+ntmEsc(n.ad)+'</b>'+ntmLigne(n)
+            +'<div class="ntm-forme">Forme lue dans le texte du NOTAM</div></div>';
+          geo.forEach(function(f){ var lay;
+            if(f.t==='zone') lay=L.polygon(f.ring,{color:col,weight:actif?2.2:1.6,
+              dashArray:actif?null:'5 3',fill:true,fillColor:col,fillOpacity:actif?.15:.08});
+            else if(f.t==='cercle') lay=L.circle([f.lat,f.lon],{radius:f.m,color:col,
+              weight:actif?2.2:1.5,dashArray:actif?null:'4 4',fill:true,fillColor:col,fillOpacity:actif?.12:.07});
+            else lay=L.circleMarker([f.lat,f.lon],{radius:5,color:'#fff',weight:1.5,
+              fill:true,fillColor:col,fillOpacity:1});
+            lay.bindPopup(pop,{maxWidth:330});
+            notamGroup.addLayer(lay); });
+          return;
+        }
         var c=L.circle([n.lat,n.lon],{radius:n.rayon*1852,color:col,
           weight:actif?2.2:1.5,
           dashArray:actif?null:'4 4',fill:true,fillColor:col,
