@@ -173,14 +173,34 @@ Deux voies : demander à l'auteur de Loxodrome l'accès à ses archives
 PMTiles, ou fabriquer nous-mêmes les feuilles depuis les PDF du SIA, comme
 pour Paris.
 
-**Choix du 31/12/2026 : fabriquer nous-mêmes les feuilles depuis les PDF du
-SIA.** Reporté à plus tard. Points de départ relevés :
-- aucun outil dans le dépôt : `SIA_Paris_250k_2026-1_FULL.pmtiles` (et
-  `_light`) a été déposé à la main ; on ne sait pas comment il a été fait ;
-- les adresses des cartes passent par `cartes.json` (nom de fichier daté
-  par édition, jamais réutilisé) ;
-- le 1/250 000 est une surcouche (`oaci250`, `SIA250_BOUNDS` limité à
-  Paris) : il faudra une emprise par feuille ;
-- à obtenir : les PDF des feuilles Lyon, Marseille, Nice, Strasbourg et
-  Toulouse (édition du 26/11/2026), et leur calage. Le serveur du SIA n'a
-  pas été essayé depuis cet environnement.
+**Choix du 31/12/2026 : fabriquer nous-mêmes les feuilles depuis les
+fichiers du SIA.** Reporté à plus tard.
+
+Correction, même jour : le SIA ne publie pas ces cartes en PDF mais en
+**`.mbtiles`**. Il suffit de les convertir en `.pmtiles`
+(`pmtiles convert`), de les déposer sur Cloudflare R2 et de changer une
+ligne de `cartes.json`. La procédure complète est dans
+`docs/maj-cartes.html`.
+
+**1/250 000 Paris : nouvelle édition du SIA en avril 2027.** À faire ce
+jour-là, sans toucher à `index.html`, car l'adresse de `cartes.json`
+(ligne `oaci250`) l'emporte sur le nom écrit dans le code :
+1. `pmtiles convert` du `.mbtiles` du SIA vers
+   `SIA_Paris_250k_2027-1.pmtiles` (nom daté, jamais réutilisé) ;
+2. `pmtiles show` : type d'image png, jpeg ou webp, emprise, `clustered` ;
+3. dépôt sur R2, puis contrôle des en-têtes `Content-Range` et
+   `Access-Control-Allow-Origin` ;
+4. remplacer l'adresse `oaci250` dans `cartes.json` ;
+5. dans l'application, vérifier le nom du fichier dans le bouton
+   information. Supprimer puis retélécharger la copie hors-ligne.
+
+À surveiller : l'emprise est écrite en dur dans le code
+(`SIA250_BOUNDS`, 47,96–49,81° N, 0,66–4,17° E). Si la nouvelle feuille
+déborde, il faudra la corriger dans `index.html`. Profiter de ce
+passage pour retirer du dépôt `SIA_Paris_250k_2026-1_FULL.pmtiles` et
+`_light`, qui ne servent plus depuis le passage à R2.
+
+**Autres régions au 1/250 000** (Lyon, Marseille, Nice, Strasbourg,
+Toulouse) : même chemin, si le SIA publie aussi leurs `.mbtiles`. Il
+faudra une emprise par feuille dans le code (aujourd'hui, une seule pour
+Paris) et une adresse par feuille dans `cartes.json`.
