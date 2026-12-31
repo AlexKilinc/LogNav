@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Compile le lecteur de NOTAM de Loxodrome et le pose dans index.html.
+"""Compile les lecteurs repris de Loxodrome et les pose dans index.html.
 
 Loxodrome : https://github.com/0intro/loxodrome, licence MIT,
-(c) 2026 David du Colombier. On compile src/lib/notam/parser.ts et
-geometry.ts (et ce qu'ils importent) en un seul bloc, expose sous
-window.LoxoNotam = { parseNotams, notamShapes }.
+(c) 2026 David du Colombier. Deux blocs, chacun dans son <script> :
+- LOXO_NOTAM (entree_notam.ts) -> window.LoxoNotam : texte des NOTAM ;
+- LOXO_SUP (entree_sup.ts) -> window.LoxoSup : lecture du releve des zones
+  SUP AIP et etat d'activite d'une zone (v.736). Le module de lecture de
+  fichiers de Loxodrome y est remplace par stub_fetch.ts : le releve est
+  deja dans la page (bloc SUP_GEO, outils/loxodrome/maj_supgeo.py).
 
 Usage :
     python3 -I outils/loxodrome/construire_notam.py <clone loxodrome> <esbuild> [index.html] [--ecrire]
@@ -52,38 +55,72 @@ LICENCE = """/* Lecteur de geometrie des NOTAM et de ce qu'ils ferment ou change
    SOFTWARE. */"""
 
 
+BLOCS = [
+    # (entree, nom global, debut, fin, alias en plus, titre)
+    ('entree_notam.ts', 'LoxoNotam', DEBUT, FIN, [],
+     "Lecteur de geometrie des NOTAM et de ce qu'ils ferment ou changent sur\n"
+     "   un terrain — compile depuis le projet Loxodrome\n"
+     "   (https://github.com/0intro/loxodrome, src/lib/notam et\n"
+     "   src/lib/i18n/fr/qcode.ts)"),
+    ('entree_sup.ts', 'LoxoSup', '<!-- LOXO_SUP:debut -->', '<!-- LOXO_SUP:fin -->',
+     ['$lib/data/fetchData=stub_fetch.ts'],
+     "Horaires d'activite des zones SUP AIP — compile depuis le projet Loxodrome\n"
+     "   (https://github.com/0intro/loxodrome, src/lib/data/supaip.ts,\n"
+     "   activity.ts et ce qu'ils importent)"),
+]
+
+
+def compile_bloc(esbuild, loxo, ici, commit, entree, glob, alias_plus, titre):
+    with tempfile.TemporaryDirectory() as tmp:
+        sortie = os.path.join(tmp, 'lecteur.js')
+        cmd = [esbuild, os.path.join(ici, entree), '--bundle', '--format=iife',
+               '--global-name=' + glob, '--target=es2017,safari15', '--minify']
+        for a in alias_plus:
+            k, v = a.split('=', 1)
+            cmd.append('--alias:%s=%s' % (k, os.path.join(ici, v)))
+        cmd += ['--alias:$lib=' + os.path.join(loxo, 'src', 'lib'),
+                '--define:import.meta.env.DEV=false', '--define:import.meta.env={}',
+                '--log-level=error', '--outfile=' + sortie]
+        subprocess.run(cmd, check=True)
+        js = open(sortie, encoding='utf8').read().strip()
+    if '</script' in js.lower():
+        raise SystemExit('le bloc compile contient </script : refus')
+    entete = LICENCE.replace('Lecteur de geometrie des NOTAM et de ce qu\'ils ferment ou changent sur\n'
+                             '   un terrain — compile depuis le projet Loxodrome\n'
+                             '   (https://github.com/0intro/loxodrome, src/lib/notam et\n'
+                             '   src/lib/i18n/fr/qcode.ts)', titre)
+    return (entete % commit) + '\n' + js + '\ntry{window.%s=%s;}catch(e){}' % (glob, glob)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if len(args) < 2:
         raise SystemExit(__doc__)
     loxo, esbuild = os.path.abspath(args[0]), args[1]
     idx = args[2] if len(args) > 2 else 'index.html'
-    entree = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'entree_notam.ts')
+    ici = os.path.dirname(os.path.abspath(__file__))
     commit = subprocess.run(['git', '-C', loxo, 'rev-parse', 'HEAD'], capture_output=True,
                             text=True, check=True).stdout.strip()
-    with tempfile.TemporaryDirectory() as tmp:
-        sortie = os.path.join(tmp, 'lecteur.js')
-        subprocess.run([esbuild, entree, '--bundle', '--format=iife', '--global-name=LoxoNotam',
-                        '--target=es2017,safari15', '--minify',
-                        '--alias:$lib=' + os.path.join(loxo, 'src', 'lib'),
-                        '--define:import.meta.env.DEV=false', '--define:import.meta.env={}',
-                        '--log-level=error', '--outfile=' + sortie], check=True)
-        js = open(sortie, encoding='utf8').read().strip()
-    if '</script' in js.lower():
-        raise SystemExit('le bloc compile contient </script : refus')
-    bloc = (DEBUT + '\n<script>\n' + (LICENCE % commit) + '\n' + js
-            + '\ntry{window.LoxoNotam=LoxoNotam;}catch(e){}\n</script>\n' + FIN + '\n')
     s = open(idx, encoding='utf8').read()
-    if DEBUT in s:
-        i, j = s.index(DEBUT), s.index(FIN) + len(FIN) + 1
-        s2, mode = s[:i] + bloc + s[j:], 'remplace'
-    else:
-        if s.count(ANCRE) != 1:
-            raise SystemExit('ancre introuvable')
-        s2, mode = s.replace(ANCRE, bloc + ANCRE), 'insere'
-    print('%s : %d octets, Loxodrome %s' % (mode, len(bloc.encode('utf8')), commit[:12]))
+    apres = None
+    for entree, glob, deb, fin, alias_plus, titre in BLOCS:
+        bloc = (deb + '\n<script>\n' + compile_bloc(esbuild, loxo, ici, commit, entree, glob,
+                                                    alias_plus, titre)
+                + '\n</script>\n' + fin + '\n')
+        if deb in s:
+            i, j = s.index(deb), s.index(fin) + len(fin) + 1
+            s, mode = s[:i] + bloc + s[j:], 'remplace'
+        elif apres:
+            j = s.index(apres) + len(apres) + 1
+            s, mode = s[:j] + bloc + s[j:], 'insere'
+        else:
+            if s.count(ANCRE) != 1:
+                raise SystemExit('ancre introuvable')
+            s, mode = s.replace(ANCRE, bloc + ANCRE), 'insere'
+        apres = fin
+        print('%s %s : %d octets, Loxodrome %s' % (mode, glob, len(bloc.encode('utf8')), commit[:12]))
     if '--ecrire' in sys.argv:
-        open(idx, 'w', encoding='utf8').write(s2)
+        open(idx, 'w', encoding='utf8').write(s)
         print('ecrit :', idx)
     else:
         print('(essai : rien ecrit — ajouter --ecrire)')

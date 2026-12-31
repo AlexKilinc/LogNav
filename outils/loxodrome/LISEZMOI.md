@@ -9,6 +9,8 @@ les deux blocs générés les portent, ne pas les retirer.
 |---|---|---|
 | `VAC_GEO` (v.732) | relevé de calage des planches VAC, un cycle | `outils/sia/maj_vacgeo.py` |
 | `LOXO_NOTAM` (v.733, étendu en v.735) | lecteur du texte des NOTAM : géométrie, et ce qu'ils ferment ou changent sur un terrain ; table française des Q-codes | `outils/loxodrome/construire_notam.py` |
+| `SUP_GEO` (v.736) | relevé des zones des SUP AIP de métropole (géométrie, niveaux, créneaux, consignes) | `outils/loxodrome/maj_supgeo.py` |
+| `LOXO_SUP` (v.736) | lecteur des horaires d'activité des zones SUP AIP | `outils/loxodrome/construire_notam.py` |
 
 ## Lecteur de NOTAM — `LOXO_NOTAM`
 
@@ -65,3 +67,40 @@ Le relais `supabase/functions/cartes` (version 7.56) transmet `plancher` et
 autorouter : `itemf` / `itemg`). L'application les affiche à la place des
 niveaux de vol de la ligne Q. Tant que le relais n'est pas redéployé, elle
 garde la ligne Q, comme avant.
+
+## Zones des SUP AIP — `SUP_GEO` et `LOXO_SUP` (v.736)
+
+**Le relevé.** Loxodrome lit les PDF des SUP AIP du SIA avec son outil
+`cmd/supaip` et publie le résultat dans `public/data/fr-supaip.json` :
+zones (polygones, cercles), limites verticales, créneaux d'activation,
+consignes de pénétration, fréquences, gestionnaire, téléphones. On en garde
+la métropole, les SUP encore en vigueur à la date du relevé, et ceux qui ont
+au moins une zone dessinable. Pour le rafraîchir :
+
+```
+git -C /chemin/loxodrome pull
+python3 -I outils/loxodrome/maj_supgeo.py /chemin/loxodrome/public/data/fr-supaip.json index.html
+python3 -I outils/loxodrome/maj_supgeo.py /chemin/loxodrome/public/data/fr-supaip.json index.html --ecrire
+```
+
+La date du relevé vient de `fr-supaip.meta.json`, à côté du fichier. Un SUP
+publié après le relevé n'a pas de zone : le listing le garde avec son PDF.
+Après 35 jours, la bulle d'une zone signale que le relevé est ancien.
+
+**Le lecteur d'horaires.** `entree_sup.ts` compile `loadSupAip` et
+`resolveActivity` de Loxodrome. Il gère les jours fériés, le lever et le
+coucher du soleil, et les zones « activables » ou « activables par NOTAM ».
+Le module de lecture de fichiers de Loxodrome est remplacé par
+`stub_fetch.ts`, puisque le relevé est déjà dans la page. La construction des
+règles d'une zone reprend `supaipVolumes` / `zoneStanding`
+(`src/lib/nav/alertVolumes.ts`), sans le reste de ce module, qui tire l'état
+de l'application Loxodrome.
+
+**Ce que l'application dessine** (`supZonesVol`, `supDessine`) : dans la
+couche Notam/SupAIP, les zones à moins d'environ 25 NM de la route, actives
+(rouge plein) ou activables (orange tireté) dans la fenêtre des NOTAM. Une
+zone que la route traverse en plan a un trait épais et passe en tête du
+listing (chapitre « Zones SUP AIP »). On écarte, en le disant avec le compte :
+- les zones dont le plancher est au FL195 ou plus haut ;
+- celles d'un SUP qui ne figure plus à la liste du SIA, quand le relais la
+  fournit (SUP annulé ou remplacé depuis le relevé).

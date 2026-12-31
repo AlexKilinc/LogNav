@@ -75,7 +75,7 @@ aucun aérodrome. À évaluer selon ce que SOFIA accepte.
 ## Projet LOXODROME — six pistes à reprendre
 
 **Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
-une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733, v.735).
+une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733, v.735), puis zones des SUP AIP (v.736).
 
 ### La source
 
@@ -111,7 +111,14 @@ Les deux viennent du même cycle et se recoupent.
    terrain elles-mêmes (fréquences de la carte de vol, carburant), filtrer
    les zones par niveau de croisière.
 4. **SUP AIP** (`cmd/supaip`) : zones des suppléments temporaires et horaires
-   d'activation, extraits des PDF du SIA.
+   d'activation, extraits des PDF du SIA. **Fait (v.736)** : relevé SUP_GEO
+   et lecteur d'horaires LOXO_SUP. Les zones près de la route, actives ou
+   activables, sont dessinées dans la couche Notam/SupAIP ; celles que la
+   route traverse sont signalées ; un chapitre « Zones SUP AIP » est ajouté
+   au listing. **Ensuite possible** : confirmer les zones « activables par
+   NOTAM » avec les NOTAM chargés ; tenir compte de l'altitude du vol
+   (aujourd'hui, seul le plan compte) ; ajouter les zones au dossier
+   imprimé.
 5. **Comparaison de deux cycles** (`cmd/aipdiff`), proche de notre
    `outils/sia/compare_aero.py`.
 6. **Lecture des données SIA** (`cmd/fr`) : aérodromes, espaces, balises,
