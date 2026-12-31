@@ -75,7 +75,7 @@ aucun aérodrome. À évaluer selon ce que SOFIA accepte.
 ## Projet LOXODROME — six pistes à reprendre
 
 **Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
-une par une, en commençant par le calage des cartes VAC (v.732).
+une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733).
 
 ### La source
 
@@ -94,13 +94,19 @@ Les deux viennent du même cycle et se recoupent.
 1. **Calage des cartes VAC** (`cmd/vacgeo`, données `public/data/fr-vacgeo.json`).
    Chaque planche VAC est calée d'après son propre carroyage imprimé, ou à
    défaut sa piste ou son aire hélicoptère : page, rectangle de la carte dans
-   la page, six coefficients page → latitude/longitude. **En cours (v.732).**
+   la page, six coefficients page → latitude/longitude. **Fait (v.732).**
 2. **Changement de cycle automatique.** L'appli embarque le cycle suivant dès
    sa publication par le SIA (environ un mois à l'avance) et bascule seule à
    la date d'entrée en vigueur, en proposant de recharger si c'est en cours de
    session. Chez nous : dépôt manuel à chaque cycle.
 3. **Lecteur de NOTAM** (`src/notam`) : dessin des zones des NOTAM, lecture de
    leurs niveaux, et ce qu'ils ferment ou modifient sur un aérodrome.
+   **Première partie faite (v.733)** : la forme écrite dans le texte (zones,
+   positions, rayons, radiaux ARP) remplace le cercle de la ligne Q.
+   **Reste à faire** : les niveaux F)/G) (le relais ne les transmet pas
+   encore), et ce qu'un NOTAM ferme ou modifie sur un terrain (pistes,
+   services, fréquences, carburant — `aerodromeClosure`, `runwayChange`,
+   `serviceStatus`, `freqChange` côté Loxodrome).
 4. **SUP AIP** (`cmd/supaip`) : zones des suppléments temporaires et horaires
    d'activation, extraits des PDF du SIA.
 5. **Comparaison de deux cycles** (`cmd/aipdiff`), proche de notre
