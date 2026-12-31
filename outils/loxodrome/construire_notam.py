@@ -23,8 +23,10 @@ DEBUT = '<!-- LOXO_NOTAM:debut -->'
 FIN = '<!-- LOXO_NOTAM:fin -->'
 ANCRE = '<script>\nwindow.__TRACE_MARKUP='
 
-LICENCE = """/* Lecteur de geometrie des NOTAM — compile depuis le projet Loxodrome
-   (https://github.com/0intro/loxodrome, src/lib/notam), commit %s.
+LICENCE = """/* Lecteur de geometrie des NOTAM et de ce qu'ils ferment ou changent sur
+   un terrain — compile depuis le projet Loxodrome
+   (https://github.com/0intro/loxodrome, src/lib/notam et
+   src/lib/i18n/fr/qcode.ts), commit %s.
    Genere par outils/loxodrome/construire_notam.py ; ne pas modifier a la main.
 
    MIT License

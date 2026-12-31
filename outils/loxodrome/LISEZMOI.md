@@ -8,12 +8,12 @@ les deux blocs générés les portent, ne pas les retirer.
 | Bloc dans `index.html` | Ce qu'il contient | Outil |
 |---|---|---|
 | `VAC_GEO` (v.732) | relevé de calage des planches VAC, un cycle | `outils/sia/maj_vacgeo.py` |
-| `LOXO_NOTAM` (v.733) | lecteur de la géométrie écrite dans le texte des NOTAM | `outils/loxodrome/construire_notam.py` |
+| `LOXO_NOTAM` (v.733, étendu en v.735) | lecteur du texte des NOTAM : géométrie, et ce qu'ils ferment ou changent sur un terrain ; table française des Q-codes | `outils/loxodrome/construire_notam.py` |
 
 ## Lecteur de NOTAM — `LOXO_NOTAM`
 
-On compile `src/lib/notam/parser.ts` et `geometry.ts` (et ce qu'ils
-importent) en un seul bloc, `window.LoxoNotam = { parseNotams, notamShapes }`,
+On compile les modules listés dans `entree_notam.ts` (et ce qu'ils
+importent) en un seul bloc, `window.LoxoNotam`,
 posé dans son propre `<script>` juste avant le module de la carte. S'il ne se
 charge pas (navigateur trop ancien : il faut iOS 16.4 ou plus pour certaines
 expressions régulières), l'application garde les cercles de la ligne Q.
@@ -36,3 +36,32 @@ Ce que l'application en fait (`ntmGeo` dans `index.html`) : elle lit le texte
 remplace le cercle de la ligne Q. Une forme invraisemblable est écartée : hors
 d'Europe de l'Ouest, démesurée, ou à plus de 60 km au-delà du rayon de sa
 propre ligne Q.
+
+### Ce qu'un NOTAM ferme ou change sur un terrain (v.735)
+
+`ntmFaits` dans `index.html`. Le Q-code dit de quoi parle le NOTAM ; le
+texte dit ce qu'il en fait :
+
+| Sujet du Q-code | Lecteur Loxodrome | Pastille |
+|---|---|---|
+| FA aérodrome | `parseAerodromeClosure` | « AD fermé » (rouge) |
+| MR piste | `closedRunwayEnds` | « RWY 07/25 fermée » (rouge) |
+| MD distances déclarées | `parseDeclaredDistances` | « RWY 35 : LDA 1565 m » (ambre) |
+| FU… carburant, hors service | `parseFuelChange` | « 100LL indisponible » (rouge) ou « restriction » (ambre) |
+| CF / ME / CACS fréquence | `parseFreqAssignments`, `allReplacements` | « TWR 118.930 (au lieu de 118.925) » |
+| C…, FIS, hors service | `parseServiceClosure` | « 121.250 MHz indisponible » |
+| autre sujet hors service | `qcodeFr.subjects` | « Feux à éclats séquentiels : hors service » |
+
+Un lecteur ne conclut que sur une phrase qu'il explique en entier :
+« RWY 07/25 CLSD EXC FOR ... » n'est pas une fermeture. Les pastilles
+s'ajoutent au texte, elles ne le remplacent pas. Le listing résume chaque
+terrain sous son nom ; le badge du terrain sur la carte passe au rouge quand
+une fermeture est en vigueur.
+
+### Niveaux F) / G) (v.735)
+
+Le relais `supabase/functions/cartes` (version 7.56) transmet `plancher` et
+`plafond`, les items F) et G) tels qu'écrits (SOFIA : `itemF` / `itemG` ;
+autorouter : `itemf` / `itemg`). L'application les affiche à la place des
+niveaux de vol de la ligne Q. Tant que le relais n'est pas redéployé, elle
+garde la ligne Q, comme avant.

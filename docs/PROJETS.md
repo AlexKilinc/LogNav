@@ -75,7 +75,7 @@ aucun aérodrome. À évaluer selon ce que SOFIA accepte.
 ## Projet LOXODROME — six pistes à reprendre
 
 **Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
-une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733).
+une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733, v.735).
 
 ### La source
 
@@ -103,10 +103,13 @@ Les deux viennent du même cycle et se recoupent.
    leurs niveaux, et ce qu'ils ferment ou modifient sur un aérodrome.
    **Première partie faite (v.733)** : la forme écrite dans le texte (zones,
    positions, rayons, radiaux ARP) remplace le cercle de la ligne Q.
-   **Reste à faire** : les niveaux F)/G) (le relais ne les transmet pas
-   encore), et ce qu'un NOTAM ferme ou modifie sur un terrain (pistes,
-   services, fréquences, carburant — `aerodromeClosure`, `runwayChange`,
-   `serviceStatus`, `freqChange` côté Loxodrome).
+   **Deuxième partie faite (v.735)** : niveaux F)/G) tels qu'écrits (relais
+   7.56), et ce qu'un NOTAM ferme ou change sur un terrain — aérodrome,
+   pistes, distances déclarées, carburant, fréquences, services hors
+   service — en pastilles, résumé par terrain, badge rouge sur la carte.
+   **Pistes possibles ensuite** : appliquer ces changements aux fiches du
+   terrain elles-mêmes (fréquences de la carte de vol, carburant), filtrer
+   les zones par niveau de croisière.
 4. **SUP AIP** (`cmd/supaip`) : zones des suppléments temporaires et horaires
    d'activation, extraits des PDF du SIA.
 5. **Comparaison de deux cycles** (`cmd/aipdiff`), proche de notre

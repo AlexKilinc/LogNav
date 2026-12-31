@@ -46,7 +46,7 @@
  * Météo-France refuse l'adresse IP de Supabase.
  */
 
-const VERSION = "7.55";
+const VERSION = "7.56";
 
 /* ===== TOUT APPEL SORTANT A UN DELAI (7.52) =========================
    Quinze des dix-neuf appels du relais n'en avaient aucun. Si SOFIA,
@@ -829,6 +829,10 @@ async function notam(q: URLSearchParams): Promise<Response> {
       estimee: !!n.estimation,
       lat: n.lat, lon: n.lon, rayon: n.radius,
       bas: n.lower, haut: n.upper,
+      /* v.735 : les items F) et G) tels qu'ecrits (« SFC », « 1500FT AMSL »).
+         La ligne Q n'en donne qu'un arrondi en niveaux de vol. */
+      plancher: n.itemf ? String(n.itemf).trim() : undefined,
+      plafond: n.itemg ? String(n.itemg).trim() : undefined,
       qcode: String(n.code23 || "") + String(n.code45 || ""),
       portee: n.scope, horaire: n.itemd || undefined, fir: n.fir,
       /* les deux champs qui manquaient a la ligne Q) officielle : le trafic
@@ -1426,6 +1430,9 @@ function sofiaVersApp(n: Record<string, any>, groupe: string, categorie: string)
     portee: String(sofiaChamp(q, ["scope", "sc", "portee"]) ?? ""),
     bas: sofiaNombre(sofiaChamp(q, ["lower", "lowerLimit", "lower_fl", "bas"])),
     haut: sofiaNombre(sofiaChamp(q, ["upper", "upperLimit", "upper_fl", "haut"])),
+    /* v.735 : items F) et G) tels qu'ecrits — champs itemF / itemG de SOFIA */
+    plancher: typeof n.itemF === "string" && n.itemF.trim() ? n.itemF.trim() : undefined,
+    plafond: typeof n.itemG === "string" && n.itemG.trim() ? n.itemG.trim() : undefined,
     lat: c.lat, lon: c.lon, rayon: sofiaNombre(n.radius),
     debut: sofiaEpoque(n.startValidity),
     fin: sofiaEpoque(n.endValidity),
