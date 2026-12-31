@@ -69,3 +69,41 @@ Aujourd'hui les NOTAM sont demandés terrain par terrain (`itemas=[...]`,
 40 codes au plus). Une recherche par zone — un rayon autour de la trace, ou
 un rectangle — donnerait aussi les NOTAM d'espace qui ne sont rattachés à
 aucun aérodrome. À évaluer selon ce que SOFIA accepte.
+
+---
+
+## Projet LOXODROME — six pistes à reprendre
+
+**Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
+une par une, en commençant par le calage des cartes VAC (v.732).
+
+### La source
+
+Loxodrome (<https://loxodrome.fr>) est une application de préparation et de
+suivi de vol, publiée par David du Colombier sous **licence MIT** :
+<https://github.com/0intro/loxodrome>. La licence permet de reprendre code et
+données, à condition de garder la mention de copyright et le texte de la
+licence avec la partie reprise. Le dépôt se lit sans compte (clone anonyme).
+Leurs données dérivées du SIA restent sous Licence Ouverte (Etalab).
+
+Loxodrome lit le fichier **AIXM 4.5** du SIA ; nous lisons le **XML-SIA**.
+Les deux viennent du même cycle et se recoupent.
+
+### Les six pistes
+
+1. **Calage des cartes VAC** (`cmd/vacgeo`, données `public/data/fr-vacgeo.json`).
+   Chaque planche VAC est calée d'après son propre carroyage imprimé, ou à
+   défaut sa piste ou son aire hélicoptère : page, rectangle de la carte dans
+   la page, six coefficients page → latitude/longitude. **En cours (v.732).**
+2. **Changement de cycle automatique.** L'appli embarque le cycle suivant dès
+   sa publication par le SIA (environ un mois à l'avance) et bascule seule à
+   la date d'entrée en vigueur, en proposant de recharger si c'est en cours de
+   session. Chez nous : dépôt manuel à chaque cycle.
+3. **Lecteur de NOTAM** (`src/notam`) : dessin des zones des NOTAM, lecture de
+   leurs niveaux, et ce qu'ils ferment ou modifient sur un aérodrome.
+4. **SUP AIP** (`cmd/supaip`) : zones des suppléments temporaires et horaires
+   d'activation, extraits des PDF du SIA.
+5. **Comparaison de deux cycles** (`cmd/aipdiff`), proche de notre
+   `outils/sia/compare_aero.py`.
+6. **Lecture des données SIA** (`cmd/fr`) : aérodromes, espaces, balises,
+   obstacles, téléphones — à recouper avec nos outils `outils/sia/`.

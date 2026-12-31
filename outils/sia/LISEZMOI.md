@@ -137,3 +137,39 @@ Relevées sur le cycle 2026-10-01, à revérifier si la couverture chute :
   `TypeEspace` + `Nom`, suivi du `NomPartie` quand il n'est pas « . ».
   Au cycle 2026-10-01, 1602 des 1612 entrées de l'application tombaient
   juste de cette façon.
+
+# Calage automatique des cartes VAC — `VAC_GEO` (depuis v.732)
+
+L'application pose une planche VAC sur la carte d'un seul geste, d'après le
+relevé du projet **Loxodrome** (<https://github.com/0intro/loxodrome>, licence
+MIT, © 2026 David du Colombier). Ce relevé dit, pour chaque planche de l'Atlas
+VAC du SIA, quelle page porte une carte, le rectangle de cette carte dans la
+page et les six coefficients qui changent un point de la page en position. Il
+est mesuré sur le carroyage imprimé de la planche elle-même, ou à défaut sur
+sa piste.
+
+**Le relevé vaut pour UN cycle.** L'application refuse de s'en servir hors de
+ce cycle (28 jours à partir de sa date) : il faut donc le renouveler à chaque
+mise à jour AIRAC, avec le reste.
+
+1. Récupérer le dépôt Loxodrome à jour, à un commit dont
+   `public/data/fr-vacgeo.meta.json` porte la date du nouveau cycle
+   (`"effective"`). Loxodrome le publie en général le jour où le SIA met le
+   cycle en ligne.
+2. Essai, puis écriture :
+
+   ```
+   python3 -I outils/sia/maj_vacgeo.py <loxodrome>/public/data/fr-vacgeo.json index.html
+   python3 -I outils/sia/maj_vacgeo.py <loxodrome>/public/data/fr-vacgeo.json index.html --ecrire
+   ```
+
+   Le script refuse si la date du relevé n'est pas celle de
+   `window.__AIRAC_DATE` : mettez d'abord à jour les étiquettes de cycle.
+   Il remplace le bloc compris entre `/* VAC_GEO:debut */` et
+   `/* VAC_GEO:fin */`, licence MIT comprise. Ne pas retirer cette licence.
+3. Seuls les aérodromes (section 2, code OACI) sont gardés ; les
+   hélistations (section 3) ne sont pas dans LogNavAK.
+
+Garde-fous dans l'application : une planche rangée avant la date du cycle
+est rapatriée de nouveau ; le rectangle relevé doit tenir dans la page ; la
+position de l'aérodrome tirée de notre base SIA doit tomber dans la carte.
