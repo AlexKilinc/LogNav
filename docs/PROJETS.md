@@ -77,7 +77,8 @@ aucun aérodrome. À évaluer selon ce que SOFIA accepte.
 **Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
 une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733, v.735), puis zones des SUP AIP (v.736).
 
-**Ordre retenu le 31 décembre 2026 pour les trois pistes restantes :**
+**Ordre retenu le 31 décembre 2026 pour les trois pistes restantes**
+(reportées à plus tard, même jour) :
 1. piste 6, lecture des données SIA (obstacles, services des terrains) ;
 2. piste 2, changement de cycle automatique ;
 3. piste 5, contrôle croisé des données.
@@ -142,3 +143,32 @@ Les deux viennent du même cycle et se recoupent.
    à recouper avec nos outils `outils/sia/`. Loxodrome publie ces relevés
    prêts à l'emploi (`public/data/fr-*.json`). Les obstacles et les
    services des terrains sont ce qui manque le plus à LogNavAK.
+
+### Cartes aéronautiques de Loxodrome (relevé du 31/12/2026)
+
+Loxodrome n'embarque aucune carte. Il les affiche en tuiles servies par son
+propre serveur, `https://charts.loxodrome.fr/<couche>/tiles/{z}/{x}/{y}.webp`,
+avec une archive PMTiles entière par couche (`/<couche>/archive`) pour le
+hors-ligne. Ce serveur et l'outil qui fabrique les tuiles sont dans un dépôt
+**privé** (« oaci »), hors de la licence MIT. Leurs relais filtrent
+l'origine des appels ; le serveur de cartes le fait probablement aussi.
+
+| Couche | Échelle | Couverture | Édition |
+|---|---|---|---|
+| fr1000 | 1/1 000 000 | France + Corse | 26/11/2026 |
+| fr500 | 1/500 000 | France, Corse, outre-mer | 2026 |
+| fr250 | 1/250 000 | Paris, Lyon, Marseille, Nice, Strasbourg, Toulouse | 26/11/2026 |
+| frvv500 | 1/500 000 | Alpes vol à voile | 2026 |
+| frheli100 | 1/100 000 | Itinéraires hélicoptères (Paris) | 2025 |
+| frenr61 / frenr62 | 1/2 000 000 | Croisière espace inférieur / supérieur | 26/11/2026 |
+
+Le contenu est du SIA, sous Licence Ouverte : réutilisation permise en
+citant le SIA et l'édition.
+
+Chez nous : 1/500 000 par l'IGN (SCAN-OACI, clé publique bridée, licence
+non libre), 1/250 000 Paris seulement (fichier PMTiles du dépôt),
+1/1 000 000 (fichier). Ce qui manque surtout : le 1/250 000 hors de Paris,
+et un 1/500 000 sous Licence Ouverte qui ne dépende pas de l'IGN.
+Deux voies : demander à l'auteur de Loxodrome l'accès à ses archives
+PMTiles, ou fabriquer nous-mêmes les feuilles depuis les PDF du SIA, comme
+pour Paris.
