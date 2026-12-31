@@ -172,3 +172,15 @@ et un 1/500 000 sous Licence Ouverte qui ne dépende pas de l'IGN.
 Deux voies : demander à l'auteur de Loxodrome l'accès à ses archives
 PMTiles, ou fabriquer nous-mêmes les feuilles depuis les PDF du SIA, comme
 pour Paris.
+
+**Choix du 31/12/2026 : fabriquer nous-mêmes les feuilles depuis les PDF du
+SIA.** Reporté à plus tard. Points de départ relevés :
+- aucun outil dans le dépôt : `SIA_Paris_250k_2026-1_FULL.pmtiles` (et
+  `_light`) a été déposé à la main ; on ne sait pas comment il a été fait ;
+- les adresses des cartes passent par `cartes.json` (nom de fichier daté
+  par édition, jamais réutilisé) ;
+- le 1/250 000 est une surcouche (`oaci250`, `SIA250_BOUNDS` limité à
+  Paris) : il faudra une emprise par feuille ;
+- à obtenir : les PDF des feuilles Lyon, Marseille, Nice, Strasbourg et
+  Toulouse (édition du 26/11/2026), et leur calage. Le serveur du SIA n'a
+  pas été essayé depuis cet environnement.
