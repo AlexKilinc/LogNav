@@ -77,6 +77,11 @@ aucun aérodrome. À évaluer selon ce que SOFIA accepte.
 **Retenu le 30 décembre 2026.** Les six pistes sont validées ; on les traite
 une par une : calage des cartes VAC (v.732), puis lecteur de NOTAM (v.733, v.735), puis zones des SUP AIP (v.736).
 
+**Ordre retenu le 31 décembre 2026 pour les trois pistes restantes :**
+1. piste 6, lecture des données SIA (obstacles, services des terrains) ;
+2. piste 2, changement de cycle automatique ;
+3. piste 5, contrôle croisé des données.
+
 ### La source
 
 Loxodrome (<https://loxodrome.fr>) est une application de préparation et de
@@ -95,6 +100,10 @@ Les deux viennent du même cycle et se recoupent.
    Chaque planche VAC est calée d'après son propre carroyage imprimé, ou à
    défaut sa piste ou son aire hélicoptère : page, rectangle de la carte dans
    la page, six coefficients page → latitude/longitude. **Fait (v.732).**
+   **v.737** : quand un terrain a plusieurs cartes (approche, atterrissage,
+   roulage — 25 terrains ont les trois), une seule s'affiche. En mode Auto,
+   c'est la plus détaillée qui couvre l'écran ; on peut aussi en forcer une,
+   ou les afficher toutes comme avant.
 2. **Changement de cycle automatique.** L'appli embarque le cycle suivant dès
    sa publication par le SIA (environ un mois à l'avance) et bascule seule à
    la date d'entrée en vigueur, en proposant de recharger si c'est en cours de
