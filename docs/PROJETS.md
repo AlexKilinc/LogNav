@@ -99,6 +99,8 @@ Les deux viennent du même cycle et se recoupent.
    sa publication par le SIA (environ un mois à l'avance) et bascule seule à
    la date d'entrée en vigueur, en proposant de recharger si c'est en cours de
    session. Chez nous : dépôt manuel à chaque cycle.
+   Chez Loxodrome, chaque relevé existe en deux versions : `fr-*.json` pour
+   le cycle en vigueur et `fr-*.next.json` pour le suivant.
 3. **Lecteur de NOTAM** (`src/notam`) : dessin des zones des NOTAM, lecture de
    leurs niveaux, et ce qu'ils ferment ou modifient sur un aérodrome.
    **Première partie faite (v.733)** : la forme écrite dans le texte (zones,
@@ -119,7 +121,15 @@ Les deux viennent du même cycle et se recoupent.
    NOTAM » avec les NOTAM chargés ; tenir compte de l'altitude du vol
    (aujourd'hui, seul le plan compte) ; ajouter les zones au dossier
    imprimé.
-5. **Comparaison de deux cycles** (`cmd/aipdiff`), proche de notre
-   `outils/sia/compare_aero.py`.
+5. **Contrôle croisé des données** (`cmd/aipdiff`). Correction du
+   31/12/2026 : il ne compare pas deux cycles. Il confronte deux lectures
+   indépendantes d'un même cycle, l'eAIP en pages web et l'export AIXM du
+   SIA, et rend la liste des écarts. Chez nous, l'équivalent serait de
+   confronter notre base, tirée du XML-SIA, au relevé AIXM publié par
+   Loxodrome (`fr-airports.json`), pour trouver nos propres erreurs
+   d'extraction. C'est le prolongement de `outils/sia/compare_aero.py`.
 6. **Lecture des données SIA** (`cmd/fr`) : aérodromes, espaces, balises,
-   obstacles, téléphones — à recouper avec nos outils `outils/sia/`.
+   obstacles, services des aérodromes (carburant, horaires, téléphones) —
+   à recouper avec nos outils `outils/sia/`. Loxodrome publie ces relevés
+   prêts à l'emploi (`public/data/fr-*.json`). Les obstacles et les
+   services des terrains sont ce qui manque le plus à LogNavAK.
