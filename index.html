@@ -669,6 +669,19 @@ try{ window.sb=(window.supabase&&window.supabase.createClient)?window.supabase.c
 .vac-quick .vq-n{margin-top:7px;color:#64748b;line-height:1.35}
 .vac-quick .vq-v{display:flex;flex-wrap:wrap;gap:4px}
 .vac-quick .vq-v button{flex:1 1 auto;min-height:32px;border:1.5px solid rgba(244,114,138,.85);background:#fff1f3;color:#9f1239;border-radius:8px;padding:4px 8px;font:700 11.5px Poppins,sans-serif;letter-spacing:.03em;cursor:pointer}
+.vac-quick{max-height:min(74vh,560px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.vac-quick .vq-pl{display:flex;flex-direction:column;gap:4px}
+.vac-quick .vq-p{display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0;border-radius:8px;padding:4px 5px 4px 7px;background:#f8fafc}
+.vac-quick .vq-p.vq-abs{background:#fff;opacity:.85}
+.vac-quick .vq-pi{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;line-height:1.25}
+.vac-quick .vq-pi b{font:800 12px Poppins,sans-serif;letter-spacing:.03em}
+.vac-quick .vq-pi span{font:700 11px Poppins,sans-serif;color:#1e40af;white-space:nowrap}
+.vac-quick .vq-pi i{flex:1 1 100%;font:500 10px Poppins,sans-serif;font-style:normal;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vac-quick .vq-pb{flex:none;display:flex;gap:4px}
+.vac-quick .vq-pb button{min-height:32px;border:1.5px solid rgba(244,114,138,.85);background:#fff1f3;color:#9f1239;border-radius:8px;padding:3px 8px;font:700 11px Poppins,sans-serif;cursor:pointer}
+.vac-quick .vq-pb button[data-qd]{border-color:#93c5fd;background:#eff6ff;color:#1e40af}
+.vac-quick .vq-pb em{font:600 10px Poppins,sans-serif;font-style:normal;color:#94a3b8;white-space:nowrap}
+.vac-quick .vq-lien{border:0;background:none;padding:0;color:#1e40af;font:700 10.5px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
 .vac-quick .vq-r{width:100%;margin-top:8px;min-height:32px;border:1px solid #cbd5e1;background:#f1f5f9;color:#16213e;border-radius:8px;font:600 11px Poppins,sans-serif;cursor:pointer}
 .vac-aff{border:1px solid #cbd5e1;border-radius:10px;padding:7px 8px;margin-bottom:8px;background:#f8fafc}
 .vac-aff-t{font:700 11.5px "Poppins",sans-serif;color:#16213e;margin-bottom:5px}
@@ -4213,7 +4226,7 @@ window.__TRACE_MARKUP="\n\n<header>\n  <div class=\"hdr-row1\">\n    <span class
    accessible depuis le bouton ⓘ du bandeau du log, avant toute ouverture de la carte */
 (function(){
   var host=document.createElement('div');
-  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte, NOTAM lus dans leur texte (forme, niveaux, pistes, carburant, fréquences et services touchés) et zones des SUP AIP avec leurs horaires</b> — calage des planches et lecteur de NOTAM repris du projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) ; planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.743</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
+  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte, NOTAM lus dans leur texte (forme, niveaux, pistes, carburant, fréquences et services touchés) et zones des SUP AIP avec leurs horaires</b> — calage des planches et lecteur de NOTAM repris du projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) ; planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.744</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
   (document.body||document.documentElement).appendChild(host.firstElementChild);
   /* le nom du fichier de la 1/1 000 000 dit son edition : on le lit la ou il
      est vraiment (cartes.json), jamais en dur, sinon il mentirait un jour */
@@ -8193,7 +8206,10 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
     vacBadgeEl=document.querySelector('.vac-badge-box');
     vacQuick=document.getElementById('vacQuick');
     var bdg=document.getElementById('vacBadge');
-    bdg.addEventListener('click',function(e){ e.stopPropagation(); vacQuickOuvert=!vacQuickOuvert; vacBadgeMaj(); });
+    bdg.addEventListener('click',function(e){ e.stopPropagation(); vacQuickOuvert=!vacQuickOuvert;
+      if(vacQuickOuvert){ rangeesMaj(); var f=window.__GPS_FIX;
+        if(f&&Date.now()-f.t<60000&&(!proxRes||proxRes.err||f.t>proxRes.t)) proxLocalise(false); }
+      vacBadgeMaj(); });
   }catch(e){ vacBadgeEl=null; }
   /* v.739 : ouvrir la planche VAC entiere d'un terrain pose (visionneuse
      des planches, fermee par sa croix). Les terrains a l'ecran d'abord. */
@@ -8207,30 +8223,109 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
       +codes.slice(0,6).map(function(c){ return '<button type="button" data-qv="'+c+'" title="Ouvrir la planche VAC de '+c+'">'+c+'</button>'; }).join('')
       +'</div>'; }
   function vacQuickFerme(){ if(!vacQuickOuvert) return; vacQuickOuvert=false; vacBadgeMaj(); }
+
+  /* ===== v.744 : LES TERRAINS PROCHES, DANS LE BADGE ===================
+     En vol, la question est « ou me poser, et ai-je la planche ? ». Un
+     toucher lit la position (celle de la trace REC si elle a moins d'une
+     minute, sinon le GPS de l'appareil : ni l'un ni l'autre ne demande
+     Internet) et donne les PROX_N terrains les plus proches qui ont une
+     planche SIA (releve __VAC_GEO), avec distance et route magnetique.
+     Pour chacun : la planche est-elle sur l'appareil ? Oui : Voir, Poser
+     (hors connexion). Non : Telecharger, si le reseau le permet.
+     Le badge parait desormais des qu'une planche est rangee, meme sans
+     carte posee : c'est avant tout en vol qu'on en a besoin. */
+  var PROX_N=5, proxRes=null, proxEnCours=false, proxRang={}, nbRang=0;
+  function rangeesMaj(){
+    try{ if(typeof window.__VAC_INVENTAIRE!=='function') return;
+      window.__VAC_INVENTAIRE().then(function(inv){ proxRang=inv||{}; nbRang=Object.keys(proxRang).length; vacBadgeMaj(); },function(){}); }catch(e){} }
+  document.addEventListener('vac-rangees',rangeesMaj);
+  setTimeout(rangeesMaj,2500);
+  function proxCalc(lat,lng){
+    var geo=(window.__VAC_GEO&&window.__VAC_GEO.ad)||{}, R=Math.PI/180, out=[];
+    var dcl=2; try{ if(window.__DECL) dcl=window.__DECL(); }catch(e){}
+    Object.keys(geo).forEach(function(c){
+      var q=null; try{ q=(typeof AERO_POS!=='undefined')&&AERO_POS[c]; }catch(e){}
+      if(!q||!isFinite(q[0])||!isFinite(q[1])) return;
+      var f1=lat*R, f2=q[0]*R, dl=(q[1]-lng)*R;
+      var h=Math.sin((f2-f1)/2), k=Math.sin(dl/2);
+      var d=2*Math.asin(Math.min(1,Math.sqrt(h*h+Math.cos(f1)*Math.cos(f2)*k*k)))*3440.065;
+      var tv=Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/R;
+      out.push({c:c,nm:d,rm:((tv-dcl)%360+720)%360});
+    });
+    out.sort(function(a,b){ return a.nm-b.nm; });
+    return out.slice(0,PROX_N); }
+  function proxLocalise(forcer){
+    var f=window.__GPS_FIX;
+    if(!forcer&&f&&Date.now()-f.t<60000){
+      proxRes={lat:f.lat,lng:f.lng,t:f.t,src:'REC',l:proxCalc(f.lat,f.lng)}; rangeesMaj(); vacBadgeMaj(); return; }
+    if(!navigator.geolocation){ proxRes={err:'Pas de GPS sur cet appareil.'}; vacBadgeMaj(); return; }
+    if(proxEnCours) return;
+    proxEnCours=true; vacBadgeMaj();
+    var fini=function(r){ if(!proxEnCours) return; proxEnCours=false; proxRes=r; rangeesMaj(); vacBadgeMaj(); };
+    var garde=setTimeout(function(){ fini({err:'Position indisponible : le GPS ne répond pas.'}); },12000);
+    try{ navigator.geolocation.getCurrentPosition(function(pos){ clearTimeout(garde);
+        var la=pos.coords.latitude, lo=pos.coords.longitude;
+        fini({lat:la,lng:lo,t:Date.now(),src:'GPS',l:proxCalc(la,lo)}); },
+      function(err){ clearTimeout(garde);
+        fini({err:(err&&err.code===1)?'Localisation refusée : autorisez-la pour LogNavAK dans les réglages.':'Position indisponible.'}); },
+      {enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+    }catch(e){ clearTimeout(garde); fini({err:'Position indisponible.'}); }
+  }
+  function proxNom(c){ try{ return (typeof FR_AERO_MAP!=='undefined'&&FR_AERO_MAP[c]&&FR_AERO_MAP[c].n)||''; }catch(e){ return ''; } }
+  function proxEsc(t){ return String(t).replace(/[&<>"]/g,function(x){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]; }); }
+  function vacQuickProches(){
+    var h='<div class="vq-s">Terrains proches</div>';
+    if(proxEnCours) return h+'<div class="vq-n">Localisation en cours…</div>';
+    if(!proxRes) return h+'<button type="button" class="vq-r vq-loc" data-qp="loc">Localiser (GPS)</button>';
+    if(proxRes.err) return h+'<div class="vq-n">'+proxEsc(proxRes.err)+'</div>'
+      +'<button type="button" class="vq-r vq-loc" data-qp="loc">Réessayer</button>';
+    var enLigne=navigator.onLine!==false, geo=(window.__VAC_GEO&&window.__VAC_GEO.ad)||{};
+    h+='<div class="vq-pl">'+proxRes.l.map(function(x){
+      var a=!!proxRang[x.c];
+      var d=x.nm<10?x.nm.toFixed(1).replace('.',','):String(Math.round(x.nm));
+      var r=('00'+Math.round(x.rm)%360).slice(-3);
+      return '<div class="vq-p'+(a?'':' vq-abs')+'"><div class="vq-pi"><b>'+x.c+'</b><span>'+d+' NM · Rm '+r+'°</span>'
+        +'<i>'+proxEsc(proxNom(x.c))+'</i></div><div class="vq-pb">'
+        +(a?'<button type="button" data-qv="'+x.c+'">Voir</button>'
+            +(geo[x.c]?'<button type="button" data-qpo="'+x.c+'">Poser</button>':'')
+          :(enLigne?'<button type="button" data-qd="'+x.c+'">Télécharger</button>':'<em>non rangée</em>'))
+        +'</div></div>'; }).join('')+'</div>';
+    var hh=new Date(proxRes.t), hm=('0'+hh.getHours()).slice(-2)+':'+('0'+hh.getMinutes()).slice(-2);
+    return h+'<div class="vq-n">Position '+(proxRes.src==='REC'?'de la trace REC':'GPS')+' à '+hm
+      +' · <button type="button" class="vq-lien" data-qp="loc">Actualiser</button></div>';
+  }
+  window.__VAC_PROCHES=function(lat,lng){ return proxCalc(lat,lng); };
+  window.__VAC_PROCHES_ETAT=function(){ return {res:proxRes,enCours:proxEnCours,nbRang:nbRang}; };
   document.addEventListener('click',function(e){ if(vacQuickOuvert&&vacBadgeEl&&!vacBadgeEl.contains(e.target)) vacQuickFerme(); });
-  try{ map.on('click movestart',function(){ vacQuickFerme(); }); }catch(e){}
+  /* v.744 : plus sur « movestart » — en vol, la trace REC recentre la carte
+     d'elle-meme et refermait le menu sous le doigt. Seuls les gestes du
+     pilote le ferment : toucher la carte, la glisser, zoomer. */
+  try{ map.on('click dragstart zoomstart',function(){ vacQuickFerme(); }); }catch(e){}
   function vacBadgeMaj(){
     if(!vacBadgeEl) return;
     var b=document.getElementById('vacBadge');
-    vacBadgeEl.hidden=!vacs.length;
-    if(!vacs.length){ vacQuickOuvert=false; if(vacQuick) vacQuick.hidden=true; return; }
-    var on=vacState!==0;
-    b.classList.toggle('off',!on); b.classList.toggle('ouvert',vacQuickOuvert);
-    b.innerHTML='VAC<span>'+(on?VAC_COURT[vacAff]:'masquées')+'</span>';
-    b.title='Cartes VAC : '+(on?'affichées, '+VAC_AFF_NOMS[vacAff]:'masquées')+' — toucher pour régler';
+    vacBadgeEl.hidden=!vacs.length&&!nbRang;
+    if(vacBadgeEl.hidden){ vacQuickOuvert=false; if(vacQuick) vacQuick.hidden=true; return; }
+    var pose=!!vacs.length;
+    var on=pose&&vacState!==0;
+    b.classList.toggle('off',pose&&!on); b.classList.toggle('ouvert',vacQuickOuvert);
+    b.innerHTML='VAC<span>'+(!pose?'Proches':(on?VAC_COURT[vacAff]:'masquées'))+'</span>';
+    b.title=!pose?'Cartes VAC : terrains proches et planches rangées — toucher pour ouvrir'
+      :'Cartes VAC : '+(on?'affichées, '+VAC_AFF_NOMS[vacAff]:'masquées')+' — toucher pour régler';
     vacQuick.hidden=!vacQuickOuvert;
     if(!vacQuickOuvert) return;
     var vus=on?window.__VAC_AFFICHE():[];
     var typ=vacs.some(function(v){ return vacType(v); });
     vacQuick.innerHTML='<div class="vq-t"><b>Cartes VAC</b><button type="button" class="vq-x" data-q="x" aria-label="Fermer">\u2715</button></div>'
-      +'<div class="vq-sw"><button type="button" data-q="on" class="'+(on?'on':'')+'">Affichées</button>'
+      +(pose?'<div class="vq-sw"><button type="button" data-q="on" class="'+(on?'on':'')+'">Affichées</button>'
       +'<button type="button" data-q="off" class="'+(on?'':'on')+'">Masquées</button></div>'
       +(typ?'<div class="vq-s">Carte à montrer</div><div class="vq-b">'
         +['auto','APP','ATT','GMC','toutes'].map(function(m){
           return '<button type="button" data-qa="'+m+'" class="'+(vacAff===m?'on':'')+'">'+VAC_AFF_NOMS[m]+'</button>'; }).join('')+'</div>':'')
       +'<div class="vq-n">'+(on?(vus.length?'À l’écran : '+vus.slice(0,4).join(', ')+(vus.length>4?'…':''):'Aucune carte dans la vue.')
         :'Les cartes posées sont gardées.')
-      +(on&&vacAff==='auto'?'<br>Auto : approche de loin, atterrissage plus près, roulage tout près.':'')+'</div>'
+      +(on&&vacAff==='auto'?'<br>Auto : approche de loin, atterrissage plus près, roulage tout près.':'')+'</div>':'')
+      +vacQuickProches()
       +vacQuickPlanches(vus)
       +'<button type="button" class="vq-r" data-q="reg">Poser une VAC, ajuster…</button>';
     Array.prototype.forEach.call(vacQuick.querySelectorAll('[data-q]'),function(x){ x.onclick=function(e){ e.stopPropagation();
@@ -8243,6 +8338,17 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
       var c=x.getAttribute('data-qv'); vacQuickFerme();
       if(typeof window.__VAC_VOIR==='function') window.__VAC_VOIR(c);
       else tt('Visionneuse des planches indisponible.'); }; });
+    Array.prototype.forEach.call(vacQuick.querySelectorAll('[data-qp]'),function(x){ x.onclick=function(e){ e.stopPropagation(); proxLocalise(true); }; });
+    Array.prototype.forEach.call(vacQuick.querySelectorAll('[data-qpo]'),function(x){ x.onclick=function(e){ e.stopPropagation();
+      var c=x.getAttribute('data-qpo'); vacQuickFerme();
+      if(typeof window.__VAC_POSE_AUTO==='function') window.__VAC_POSE_AUTO(c); }; });
+    Array.prototype.forEach.call(vacQuick.querySelectorAll('[data-qd]'),function(x){ x.onclick=function(e){ e.stopPropagation();
+      var c=x.getAttribute('data-qd'); x.disabled=true; x.textContent='…';
+      if(typeof window.__VAC_TELECHARGE!=='function') return;
+      window.__VAC_TELECHARGE(c).then(function(r){
+        if(!r||!r.ok){ x.disabled=false; x.textContent='Télécharger';
+          tt((window.__VAC_PHRASE?window.__VAC_PHRASE(c,r&&r.motif):'Planche VAC indisponible — '+c).split('\n')[0]); }
+        rangeesMaj(); }); }; });
     Array.prototype.forEach.call(vacQuick.querySelectorAll('[data-qa]'),function(x){ x.onclick=function(e){ e.stopPropagation();
       if(vacState===0) vacState=1;
       vacAffChange(x.getAttribute('data-qa')); applyVacState(); }; });
@@ -8668,6 +8774,8 @@ window.__VAC_GEO={cycle:"2026-12-24",lib:"13/26",src:"Loxodrome fr-vacgeo, analy
     tt2('Trace GPS en cours — gardez l’écran allumé.');
     recWatch=navigator.geolocation.watchPosition(function(pos){
       var c=pos.coords, ll=[c.latitude,c.longitude];
+      /* v.744 : derniere position, reprise par « Terrains proches » du badge VAC */
+      window.__GPS_FIX={lat:c.latitude,lng:c.longitude,t:Date.now()};
       recPts.push({lat:c.latitude,lng:c.longitude,ele:c.altitude,t:pos.timestamp,spd:c.speed,hdg:c.heading});
       try{ recLine.addLatLng(ll); }catch(e){}
       var deg=recPickHdg(c);
@@ -21032,9 +21140,12 @@ window.__pickGpx=function(cb){
   function range(code,blob,src){
     var o={ad:code, blob:blob, octets:(blob&&blob.size)||0, maj:Date.now(), src:src||''};
     return tx('readwrite').then(function(s){ return pr(s.put(o,code)); })
-      .then(function(){ return o; }); }
+      .then(function(){ signaleRangees(); return o; }); }
   function efface(code){
-    return tx('readwrite').then(function(s){ return pr(s['delete'](code)); }); }
+    return tx('readwrite').then(function(s){ return pr(s['delete'](code)); })
+      .then(function(r){ signaleRangees(); return r; }); }
+  /* v.744 : le badge VAC de la carte tient le compte des planches rangees */
+  function signaleRangees(){ try{ document.dispatchEvent(new Event('vac-rangees')); }catch(e){} }
   /* ---------- la sortir de l'application ----------------------------
      « Voir » montre la planche, « Local » la range dans l'application.
      Il manquait de quoi la mettre dans SES fichiers a soi — un dossier de
