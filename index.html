@@ -4149,11 +4149,34 @@ window.__SUP_GEO={"releve":"2026-12-24","analyseur":72,"brut":{"fields":["id","t
   var tactile=false;
   try{ tactile=window.matchMedia('(pointer:coarse)').matches||('ontouchstart' in window); }catch(e){}
   window.__HAUT_N=0;
+  /* temps passe sur Log avant de revenir, apres deux images peintes */
+  var HAUT_LOG_MS=180;
   function reechantillonne(){
     var d=document.documentElement; window.__HAUT_N++;
     try{
-      if(d.classList.contains('mswipe-lock')){
-        if(window.__RV_SANS_VERROU) return;          /* la v.717 est deja en train */
+      /* v.741 : LE GESTE ENTIER, PAS SA MOITIE. Retirer mswipe-lock ne
+         suffisait pas (constat du 01/01/2027) : la feuille plein ecran
+         restait affichee, et c'est elle qu'iOS relisait. Le pilote l'a dit :
+         seul un passage par « Log » efface le flou — la page Log est le
+         document ordinaire, aucune feuille fixe ne la couvre. On fait donc
+         ce passage, sans animation, le temps de quelques images, et l'on
+         revient a l'ecran d'ou l'on venait. */
+      var cle=(window.__MPAGER_CLE&&window.__MPAGER_CLE())||'log';
+      if(cle!=='log'&&typeof window.__MPAGER_GO_KEY==='function'){
+        if(window.__HAUT_EN_COURS) return;
+        window.__HAUT_EN_COURS=true;
+        d.classList.add('mp-noanim');
+        window.__MPAGER_GO_KEY('log'); void d.offsetHeight;
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          clearTimeout(window.__HAUT_T);
+          window.__HAUT_T=setTimeout(function(){
+            try{ if((window.__MPAGER_CLE&&window.__MPAGER_CLE())==='log') window.__MPAGER_GO_KEY(cle); }catch(e){}
+            window.__HAUT_EN_COURS=false;
+            setTimeout(function(){ d.classList.remove('mp-noanim'); },450);
+          },HAUT_LOG_MS); }); });
+      }else if(d.classList.contains('mswipe-lock')){
+        /* pas d'ecran connu (ne devrait pas arriver) : le geste de la v.717 */
+        if(window.__RV_SANS_VERROU) return;
         window.__RV_SANS_VERROU=true;
         d.classList.remove('mswipe-lock'); void d.offsetHeight;
         clearTimeout(window.__HAUT_T);
@@ -4275,7 +4298,7 @@ window.__TRACE_MARKUP="\n\n<header>\n  <div class=\"hdr-row1\">\n    <span class
    accessible depuis le bouton ⓘ du bandeau du log, avant toute ouverture de la carte */
 (function(){
   var host=document.createElement('div');
-  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte, NOTAM lus dans leur texte (forme, niveaux, pistes, carburant, fréquences et services touchés) et zones des SUP AIP avec leurs horaires</b> — calage des planches et lecteur de NOTAM repris du projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) ; planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.740</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
+  host.innerHTML="<div class=\"info-modal\" id=\"infoModal\" hidden>\n  <div class=\"info-box\">\n    <button class=\"close\" id=\"infoClose\" title=\"Fermer\">×</button>\n    <h3>Informations &amp; mentions légales</h3>\n    <p><b>Appli — non officielle, non validée DGAC.</b> Aérodromes, VOR/NDB et espaces aériens : données officielles SIA (XML-SIA, AIRAC), non certifiées navigation. Clic droit / double-clic = pile des espaces. Route vraie sur loxodromie ; cap magnétique = Rv − déclinaison.</p>\n    <p><b>Cartes OACI — origine et mise à jour</b></p>\n    <p style=\"margin-top:-6px\"><b>1/250 000 Région parisienne</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte250\">—</span>.</p>\n    <p style=\"margin-top:-6px\"><b>1/500 000 France</b> — IGN Géoplateforme (SCAN-OACI). Donnée <b>non libre</b>, tenue à jour par l’IGN.</p>\n    <p style=\"margin-top:-6px\"><b>1/1 000 000 France</b> — SIA, Licence Ouverte, fichier PMTiles créé à partir du PDF IGN-SIA et renouvelé à chaque édition semestrielle du SIA. Dernière version : <span id=\"infoCarte1000\">—</span>.</p>\n    <p>Les deux cartes du SIA sont hébergées à part et lues par plages : seules les tuiles affichées sont téléchargées. Les trois se copient sur l’appareil pour voler sans réseau depuis <b>Profil → Cartes hors-ligne</b>. Vérifiez toute information sur la source officielle (SIA / SOFIA-Briefing) avant vol.</p>\n    <p><b>Cartes VAC posées sur la carte, NOTAM lus dans leur texte (forme, niveaux, pistes, carburant, fréquences et services touchés) et zones des SUP AIP avec leurs horaires</b> — calage des planches et lecteur de NOTAM repris du projet Loxodrome (© 2026 David du Colombier, licence MIT, github.com/0intro/loxodrome) ; planches de l’Atlas VAC du SIA (Licence Ouverte). Une aide à vérifier, pas une référence.</p>\n    <p>Une préparation minutieuse de vos navigations, mise à jour de vos cartes… comme appris durant votre PPL, est nécessaire avant tout vol.</p>\n    <p style=\"color:#8a8f98;font-size:11px;margin-bottom:4px\">Version appli : 2026-07-22.741</p>\n    <p class=\"flysafe\">Fly Safe ✈</p>\n  </div>\n</div>";
   (document.body||document.documentElement).appendChild(host.firstElementChild);
   /* le nom du fichier de la 1/1 000 000 dit son edition : on le lit la ou il
      est vraiment (cartes.json), jamais en dur, sinon il mentirait un jour */
@@ -17048,6 +17071,8 @@ window.__CARTE_ADR=function(j,cle){
   window.__MPAGER_GO=go;
   /* navigation par clé : sur téléphone bascule la page à balayage, sur
      ordinateur fait défiler jusqu'à la section (utilisé par « Voir » une trace) */
+  /* v.741 : l'ecran affiche, pour le geste « passer par Log » */
+  window.__MPAGER_CLE=function(){ try{ return (mq.matches&&panels[cur]&&panels[cur].key)||'log'; }catch(e){ return 'log'; } };
   window.__MPAGER_GO_KEY=function(k){ try{
     var ar=document.querySelector('.approot'); if(!ar) return;
     var ps=findPanels(); var i=-1;
